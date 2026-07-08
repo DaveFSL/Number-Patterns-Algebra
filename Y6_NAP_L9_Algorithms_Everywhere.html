@@ -18,8 +18,8 @@
   .hero{background:var(--navy);position:relative;overflow:hidden;}
   .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 72% 20%,rgba(232,184,75,0.32) 0%,transparent 55%),radial-gradient(ellipse at 12% 85%,rgba(13,115,119,0.42) 0%,transparent 50%);pointer-events:none;}
   .hero-inner{position:relative;max-width:1100px;margin:0 auto;padding:46px 32px 38px;}
-  .lesson-home{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,0.85);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;text-decoration:none;margin-bottom:14px;transition:color .2s;}
-  .lesson-home:hover{color:var(--gold);}
+  .lesson-home{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;text-decoration:none;margin-bottom:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);transition:background .2s,color .2s;}
+  .lesson-home:hover{color:var(--gold);background:rgba(255,255,255,0.22);}
   .hero-badge{background:var(--gold);color:var(--navy);font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:999px;display:inline-block;margin-bottom:12px;}
   .hero h1{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(26px,4vw,42px);color:#fff;line-height:1.15;margin-bottom:8px;}
   .hero h1 span{color:var(--gold);}
@@ -35,6 +35,8 @@
   .nav-inner::-webkit-scrollbar{display:none;}
   .nav-tab{flex-shrink:0;padding:15px 20px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--muted);background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap;margin-bottom:-2px;}
   .nav-tab:hover{color:var(--teal);}
+  .nav-home{flex-shrink:0;padding:15px 18px;font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;color:var(--navy);text-decoration:none;border-bottom:3px solid var(--gold);white-space:nowrap;margin-bottom:-2px;background:#eef6ff;}
+  .nav-home:hover{color:var(--teal);background:#e3f2f1;}
   .nav-tab.active{color:var(--navy);border-bottom-color:var(--teal);}
   .nav-tab .tab-icon{margin-right:6px;}
 
@@ -337,6 +339,7 @@
 
 <!-- NAV -->
 <nav class="nav-bar"><div class="nav-inner">
+  <a class="nav-home" href="index.html">← All lessons</a>
   <button class="nav-tab active" id="tab-overview"  onclick="showSection('overview')"><span class="tab-icon">&#127968;</span>Overview</button>
   <button class="nav-tab" id="tab-intentions" onclick="showSection('intentions')"><span class="tab-icon">&#127919;</span>Intentions</button>
   <button class="nav-tab" id="tab-warmup"  onclick="showSection('warmup')"><span class="tab-icon">&#128293;</span>Warm-Up</button>

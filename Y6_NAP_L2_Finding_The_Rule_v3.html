@@ -18,6 +18,8 @@
   .hero{background:var(--navy);position:relative;overflow:hidden;}
   .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 72% 20%,rgba(232,184,75,0.32) 0%,transparent 55%),radial-gradient(ellipse at 12% 85%,rgba(13,115,119,0.42) 0%,transparent 50%);pointer-events:none;}
   .hero-inner{position:relative;max-width:1100px;margin:0 auto;padding:46px 32px 38px;}
+  .lesson-home{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,0.85);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;text-decoration:none;margin-bottom:14px;transition:color .2s;}
+  .lesson-home:hover{color:var(--gold);}
   .hero-badge{background:var(--gold);color:var(--navy);font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:999px;display:inline-block;margin-bottom:12px;}
   .hero h1{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(26px,4vw,42px);color:#fff;line-height:1.15;margin-bottom:8px;}
   .hero h1 span{color:var(--gold);}
@@ -305,6 +307,7 @@
     </svg>
   </div>
   <div class="hero-inner">
+    <a class="lesson-home" href="index.html">← All lessons</a>
     <span class="hero-badge">Year 6 Mathematics · Number, Algebra &amp; Patterns · AC9M6A01</span>
     <h1>Lesson 2:<br><span>Finding &amp; Explaining the Rule</span></h1>
     <p class="hero-sub">Number, Algebra &amp; Patterns Unit · Term 3 · Lesson 2 · An LESR investigation</p>

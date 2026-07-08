@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 6 Maths — Lesson 9: Algorithms Everywhere</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B3A6B; --teal:#0D7377; --teal2:#14A0A5; --gold:#E8B84B; --coral:#E8654B;
+    --green:#2E9E60; --purple:#7B4FBF; --bg:#F0F4F8; --white:#FFFFFF; --text:#1a2a3a; --muted:#5a7080;
+    --s1:#2980B9; --radius:16px; --shadow:0 4px 24px rgba(27,58,107,0.10); --shadow-lg:0 8px 40px rgba(27,58,107,0.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+  /* HERO */
+  .hero{background:var(--navy);position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 72% 20%,rgba(232,184,75,0.32) 0%,transparent 55%),radial-gradient(ellipse at 12% 85%,rgba(13,115,119,0.42) 0%,transparent 50%);pointer-events:none;}
+  .hero-inner{position:relative;max-width:1100px;margin:0 auto;padding:46px 32px 38px;}
+  .hero-badge{background:var(--gold);color:var(--navy);font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:999px;display:inline-block;margin-bottom:12px;}
+  .hero h1{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(26px,4vw,42px);color:#fff;line-height:1.15;margin-bottom:8px;}
+  .hero h1 span{color:var(--gold);}
+  .hero-sub{color:rgba(255,255,255,0.75);font-size:15px;font-weight:600;}
+  .hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+  .hero-chip{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);font-size:13px;font-weight:600;padding:5px 14px;border-radius:999px;}
+  .hero-shapes{position:absolute;right:24px;top:0;bottom:0;width:240px;opacity:0.13;pointer-events:none;display:flex;align-items:center;}
+  .hero-shapes svg{width:100%;}
+
+  /* NAV */
+  .nav-bar{background:var(--white);border-bottom:2px solid #dde6ee;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(27,58,107,0.07);}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;}
+  .nav-inner::-webkit-scrollbar{display:none;}
+  .nav-tab{flex-shrink:0;padding:15px 20px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--muted);background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap;margin-bottom:-2px;}
+  .nav-tab:hover{color:var(--teal);}
+  .nav-tab.active{color:var(--navy);border-bottom-color:var(--teal);}
+  .nav-tab .tab-icon{margin-right:6px;}
+
+  .main{max-width:1100px;margin:0 auto;padding:36px 24px 80px;}
+  .section{display:none;animation:fadeIn .35s ease;}
+  .section.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+  .card{background:var(--white);border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow);margin-bottom:22px;}
+  .card-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .card-title .icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .p{font-size:15px;line-height:1.7;margin-bottom:14px;}
+
+  .styled-list{list-style:none;padding:0;}
+  .styled-list li{padding:10px 14px 10px 44px;position:relative;border-radius:8px;font-size:15px;line-height:1.6;margin-bottom:6px;background:var(--bg);}
+  .styled-list li::before{content:attr(data-icon);position:absolute;left:14px;top:11px;}
+
+  /* LI grid */
+  .li-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:680px){.li-grid{grid-template-columns:1fr;}}
+  .li-card{border-radius:14px;padding:24px 28px;}
+  .li-card.intentions{background:linear-gradient(135deg,#EBF4FF,#D6EEFF);border-left:5px solid var(--s1);}
+  .li-card.criteria{background:linear-gradient(135deg,#E3F6EC,#C8EFD8);border-left:5px solid var(--green);}
+  .li-card.criteria.above{background:linear-gradient(135deg,#f5f0ff,#e9def9);border-left:5px solid var(--purple);}
+  .li-card h3{font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:16px;}
+  .li-card.intentions h3{color:var(--s1);}
+  .li-card.criteria h3{color:var(--green);}
+  .li-card.criteria.above h3{color:var(--purple);}
+  .li-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:15px;line-height:1.55;}
+  .li-item:last-child{margin-bottom:0;}
+  .li-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;margin-top:1px;color:#fff;}
+  .intentions .li-dot{background:var(--s1);}
+  .criteria .li-dot{background:var(--green);}
+  .criteria.above .li-dot{background:var(--purple);}
+
+  /* teach steps / overview */
+  .teach-steps{display:flex;flex-direction:column;}
+  .teach-step{display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-bottom:1px solid #edf2f7;}
+  .teach-step:last-child{border-bottom:none;}
+  .step-num{width:40px;height:40px;background:var(--navy);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;flex-shrink:0;}
+  .step-body{flex:1;}
+  .step-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;color:var(--navy);margin-bottom:6px;}
+  .step-desc{font-size:15px;line-height:1.7;}
+  .step-time{display:inline-block;background:var(--bg);color:var(--muted);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:8px;}
+
+  .teacher-note{background:#FFFDE6;border-left:5px solid var(--gold);border-radius:10px;padding:14px 18px;margin-top:14px;font-size:14px;line-height:1.7;color:#4a3000;}
+  .teacher-note strong{display:block;font-family:'Nunito',sans-serif;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#7a4e00;margin-bottom:4px;}
+
+  .vocab{background:#eef6ff;border:1px solid #cfe3f7;border-radius:12px;padding:16px 20px;margin-top:14px;}
+  .vocab h4{font-family:'Nunito',sans-serif;font-weight:900;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--s1);margin-bottom:10px;}
+  .vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:14px;line-height:1.6;}
+  @media(max-width:600px){.vocab-grid{grid-template-columns:1fr;}}
+  .vocab-grid b{color:var(--navy);}
+
+  .inquiry-banner{background:linear-gradient(135deg,var(--navy),#1a4a8a);border-radius:var(--radius);padding:22px 28px;margin-bottom:22px;position:relative;overflow:hidden;}
+  .inquiry-banner .ib-label{font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:6px;}
+  .inquiry-banner p{font-family:'Nunito',sans-serif;font-weight:800;font-size:clamp(15px,2vw,19px);color:#fff;line-height:1.4;}
+  .inquiry-banner p span{color:var(--gold);}
+
+  .acara-tag{display:inline-flex;align-items:center;gap:6px;background:#f5f0ff;color:var(--purple);border:1px solid var(--purple);font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;margin:0 6px 6px 0;}
+
+  /* whiteboard */
+  .wb{background:var(--navy);border-radius:var(--radius);padding:24px 28px;margin-bottom:22px;}
+  .wb-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:18px;color:var(--gold);margin-bottom:6px;}
+  .wb-sub{color:rgba(255,255,255,0.7);font-size:14px;margin-bottom:16px;}
+  .wb-stage{background:rgba(255,255,255,0.96);border-radius:12px;padding:16px;margin-bottom:14px;}
+  .wb-q{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+  .wb-qbox{background:rgba(255,255,255,0.1);border-radius:10px;padding:12px 16px;color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;flex:1;text-align:center;min-width:120px;}
+  .wb-reveal-btn{background:var(--gold);color:var(--navy);font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;padding:10px 24px;border:none;border-radius:999px;cursor:pointer;transition:.2s;}
+  .wb-reveal-btn:hover{background:#f5cc5a;transform:translateY(-2px);}
+  .wb-answer{display:none;margin-top:14px;background:rgba(255,255,255,0.12);border-radius:10px;padding:14px 18px;color:#fff;font-size:15px;line-height:1.8;}
+  .wb-answer.show{display:block;animation:fadeIn .3s ease;}
+  .wb-answer .hl{color:var(--gold);font-weight:800;}
+
+  /* method tabs */
+  .method-tabs{display:flex;flex-wrap:wrap;margin-bottom:-2px;}
+  .method-tab{padding:12px 20px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;background:var(--bg);color:var(--muted);border:2px solid #dde6ee;border-bottom:none;border-radius:12px 12px 0 0;margin-right:4px;transition:.2s;}
+  .method-tab.active{background:var(--white);color:var(--navy);}
+  .method-tab.m1.active{border-top:3px solid var(--s1);color:var(--s1);}
+  .method-tab.m2.active{border-top:3px solid #C4621A;color:#C4621A;}
+  .method-tab.m3.active{border-top:3px solid var(--green);color:var(--green);}
+  .method-panel{display:none;background:var(--white);border:2px solid #dde6ee;border-radius:0 12px 12px 12px;padding:26px 30px;animation:fadeIn .3s ease;}
+  .method-panel.active{display:block;}
+  .method-big-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:24px;margin-bottom:4px;color:var(--navy);}
+  .method-tagline{font-size:14px;color:var(--muted);margin-bottom:18px;line-height:1.5;}
+  .method-step{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px;}
+  .method-step-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;flex-shrink:0;color:#fff;}
+  .method-step-body{flex:1;font-size:15px;line-height:1.6;padding-top:3px;}
+  .method-step-body strong{font-family:'Nunito',sans-serif;font-weight:900;display:block;margin-bottom:2px;}
+  .calc{font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;margin:4px 0;padding:6px 12px;border-radius:8px;display:inline-block;}
+  .method-worked{border-radius:12px;padding:18px 22px;margin-top:8px;}
+  .method-worked-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+  .when-best{margin-top:10px;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.6;}
+
+  /* BUILDER */
+  .builder{background:var(--white);border:2px solid #dde6ee;border-radius:14px;padding:22px 24px;}
+  .tp-stage{background:var(--bg);border-radius:12px;padding:18px;display:flex;justify-content:center;}
+  .tp-stage svg{max-width:100%;height:auto;}
+  svg .stick{stroke:var(--navy);stroke-width:6;stroke-linecap:round;}
+  svg .edge{stroke:#cdd9e6;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 11;cursor:pointer;transition:stroke .15s,opacity .15s;opacity:.6;}
+  svg .edge:hover{stroke:var(--teal2);opacity:1;}
+  svg .edge.on{stroke:var(--teal);stroke-width:6;stroke-dasharray:none;opacity:1;}
+  svg .edge.hinton{stroke:var(--gold);stroke-width:8;stroke-dasharray:none;opacity:1;animation:pulse 1s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+  svg .termlabel{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;fill:var(--muted);}
+  .tp-controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;}
+  .tp-tray{display:flex;gap:8px;align-items:center;background:#fff8e6;border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;}
+  .tp-tray-label{font-size:12px;font-weight:800;color:#7a4e00;text-transform:uppercase;letter-spacing:.5px;margin-right:4px;}
+  .tp-pick{width:50px;height:10px;background:var(--gold);border-radius:6px;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,0.18);}
+  .tp-pick.used{opacity:.22;cursor:default;}
+  .tp-count{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;color:var(--navy);background:var(--bg);border-radius:999px;padding:8px 16px;}
+  .tp-count b{color:var(--teal);}
+  .btn-ghost{background:#fff;border:2px solid #cdd9e6;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:.2s;}
+  .btn-ghost:hover{border-color:var(--navy);color:var(--navy);}
+  .tp-success{display:none;margin-top:14px;background:#E3F6EC;border-left:5px solid var(--green);border-radius:10px;padding:14px 18px;font-size:14px;line-height:1.7;color:#1a5030;}
+  .tp-success.show{display:block;animation:fadeIn .3s ease;}
+  .tp-success strong{color:#155030;}
+
+  /* data table */
+  .data-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;}
+  .data-table th,.data-table td{border:1px solid #d6e0ea;padding:9px 12px;text-align:center;}
+  .data-table th{background:var(--navy);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;}
+  .data-table td.qmark{color:var(--coral);font-weight:900;}
+  .data-table input{width:64px;padding:6px;border:2px solid #cdd9e6;border-radius:8px;text-align:center;font-family:'Nunito Sans',sans-serif;font-size:15px;}
+  .data-table input:focus{outline:none;border-color:var(--teal);}
+  .check-row{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .btn-check{background:var(--teal);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;padding:9px 20px;border:none;border-radius:999px;cursor:pointer;transition:.2s;}
+  .btn-check:hover{background:#0a5d61;}
+  .feedback{display:none;margin-top:12px;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.8;background:#f4f8fb;border-left:4px solid var(--s1);}
+  .feedback.show{display:block;animation:fadeIn .3s ease;}
+
+  /* reveal buttons */
+  .reveal-btn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 16px;border-radius:999px;border:2px solid;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;transition:.2s;background:none;}
+  .reveal-arrow{font-size:12px;transition:transform .2s;}
+  .hint-btn{border-color:var(--teal);color:var(--teal);background:#e8f7f7;}
+  .hint-btn:hover{background:#c8eeee;}
+  .answer-btn{border-color:var(--coral);color:#7a1a08;background:#fff0ee;}
+  .answer-btn:hover{background:#ffd8d0;}
+  .show-btn{border-color:var(--s1);color:var(--s1);background:#EBF4FF;}
+  .show-btn:hover{background:#d4e8ff;}
+  .reveal-content{display:none;margin-top:10px;padding:14px 18px;border-radius:10px;font-size:14px;line-height:1.7;}
+  .reveal-content.open{display:block;animation:fadeIn .3s ease;}
+  .reveal-content.hint-content{background:#e8f7f7;border-left:4px solid var(--teal);}
+  .reveal-content.answer-content{background:#fff0ee;border-left:4px solid var(--coral);}
+  .reveal-content.show-content{background:#EBF4FF;border-left:4px solid var(--s1);}
+
+  .problem{background:var(--bg);border-radius:14px;padding:22px 26px;margin-bottom:16px;border-left:5px solid var(--s1);}
+  .problem .pnum{font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--s1);margin-bottom:8px;}
+  .problem .ptext{font-size:16px;line-height:1.6;font-family:'Nunito',sans-serif;font-weight:700;}
+  .figrow{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:14px 0;}
+  .fig{background:#fff;border:1px solid #e0e8f0;border-radius:10px;padding:10px 12px;text-align:center;}
+  .fig svg{display:block;margin:0 auto;}
+  .fig .figlab{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);margin-top:4px;}
+
+  /* DIFF */
+  .diff-intro p{font-size:15px;line-height:1.7;margin-bottom:18px;}
+  .diff-level{border-radius:var(--radius);padding:22px 26px;margin-bottom:16px;border:2px solid transparent;}
+  .diff-level.core{background:var(--white);border-color:#dde6ee;box-shadow:var(--shadow);}
+  .diff-level.ext{background:#f0fdf6;border-color:var(--green);}
+  .diff-level.deep{background:#f5f0ff;border-color:var(--purple);}
+  .diff-level.sup{background:#fff8f5;border-color:var(--coral);}
+  .diff-level.consol{background:#e8f7f7;border-color:var(--teal);}
+  .diff-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .diff-badge{font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;padding:4px 12px;border-radius:999px;color:#fff;white-space:nowrap;}
+  .core .diff-badge{background:var(--navy);} .ext .diff-badge{background:var(--green);}
+  .deep .diff-badge{background:var(--purple);} .sup .diff-badge{background:var(--coral);} .consol .diff-badge{background:var(--teal);}
+  .diff-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;}
+  .core .diff-title{color:var(--navy);} .ext .diff-title{color:#1a6040;} .deep .diff-title{color:var(--purple);} .sup .diff-title{color:#7a2010;} .consol .diff-title{color:var(--teal);}
+  .diff-sub{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(0,0,0,0.07);}
+  .se-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid;margin-right:6px;}
+  .se-a{background:#f5f0ff;color:var(--purple);border-color:var(--purple);}
+  .se-b{background:#EBF4FF;color:var(--s1);border-color:var(--s1);}
+  .se-c{background:#E3F6EC;color:var(--green);border-color:var(--green);}
+  .se-d{background:#FFF8E6;color:#7a4e00;border-color:var(--gold);}
+  .se-e{background:#FFF0F0;color:#7a2010;border-color:var(--coral);}
+  .diff-q{background:rgba(255,255,255,0.7);border-radius:10px;padding:14px 18px;margin-bottom:10px;border-left:4px solid rgba(0,0,0,0.1);}
+  .core .diff-q{background:var(--bg);border-left-color:#b0c8d8;}
+  .ext .diff-q{border-left-color:var(--green);} .deep .diff-q{border-left-color:var(--purple);}
+  .sup .diff-q{border-left-color:var(--coral);} .consol .diff-q{border-left-color:var(--teal);}
+  .diff-qnum{font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+  .core .diff-qnum{color:var(--navy);} .ext .diff-qnum{color:var(--green);} .deep .diff-qnum{color:var(--purple);} .sup .diff-qnum{color:var(--coral);} .consol .diff-qnum{color:var(--teal);}
+  .diff-q p{font-size:14px;line-height:1.65;}
+  .scaffold{margin-top:8px;padding:10px 14px;border-radius:8px;background:rgba(232,101,75,0.08);font-size:13px;line-height:1.8;color:#5a2010;border:1px solid rgba(232,101,75,0.2);}
+  .scaffold strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--coral);margin-bottom:4px;}
+  .frame{margin-top:8px;padding:10px 14px;border-radius:8px;background:#eef6ff;border:1px solid #cfe3f7;font-size:13px;line-height:1.8;color:#1a3a5a;}
+  .frame strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--s1);margin-bottom:4px;}
+  .diff-gate{background:var(--white);border-radius:12px;padding:16px 20px;border:2px dashed #b0c8d8;margin:16px 0 4px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .diff-gate-q{font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--navy);flex:1;min-width:160px;}
+  .gate-btn{padding:9px 20px;border-radius:999px;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;border:2px solid;transition:.2s;white-space:nowrap;}
+  .gate-btn.got{background:#e3f6ec;border-color:var(--green);color:#1a5030;}
+  .gate-btn.got:hover{background:#c8f0d8;transform:translateY(-1px);}
+  .gate-btn.help{background:#fdeee9;border-color:var(--coral);color:#7a1a08;}
+  .gate-btn.help:hover{background:#f8d8ce;transform:translateY(-1px);}
+  .diff-branch{display:none;}
+  .diff-branch.open{display:block;animation:fadeIn .3s ease;}
+
+  /* exit */
+  .exit-ticket{background:linear-gradient(135deg,#1B3A6B,#14527a);border-radius:var(--radius);padding:28px 32px;color:#fff;margin-bottom:22px;}
+  .exit-ticket h3{font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:var(--gold);margin-bottom:6px;}
+  .exit-ticket p{color:rgba(255,255,255,0.85);font-size:15px;line-height:1.6;margin-bottom:14px;}
+  .exit-q{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--gold);margin-bottom:8px;}
+  .exit-input{width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-family:'Nunito Sans',sans-serif;font-size:14px;line-height:1.5;resize:vertical;min-height:56px;margin-bottom:12px;}
+  .exit-input::placeholder{color:rgba(255,255,255,0.4);}
+  .exit-input:focus{outline:none;border-color:var(--gold);}
+  .exit-submit{background:var(--gold);color:var(--navy);font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;padding:10px 28px;border:none;border-radius:999px;cursor:pointer;transition:.2s;}
+  .exit-submit:hover{background:#f5cc5a;transform:translateY(-2px);}
+  .exit-confirm{display:none;background:rgba(46,158,96,0.2);border:1px solid rgba(46,158,96,0.4);border-radius:10px;padding:12px 16px;color:#a8f0c8;font-size:14px;font-weight:700;margin-top:10px;}
+  .exit-confirm.show{display:block;}
+
+  .keypt{background:var(--bg);border-radius:12px;padding:16px 20px;border-left:5px solid var(--navy);margin-top:20px;}
+  .keypt b{font-family:'Nunito',sans-serif;color:var(--navy);}
+
+  @media print{.nav-bar{display:none!important;}.section{display:block!important;}.hero-shapes{display:none;}.tmode-bar{display:none!important;}body .teacher-only{display:block!important;}}
+
+  /* ── TEACHER MODE — teacher content hidden by default (student view) ── */
+  .teacher-only { display: none; }
+  body.teacher-mode .teacher-only { display: block; }
+  body.teacher-mode .student-only { display: none; }
+  .tmode-bar { max-width: 1100px; margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+  .tmode-label { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px; color: #5a7080; }
+  .tmode-label .tmode-state { color: #2E9E60; }
+  .tmode-switch { position: relative; width: 46px; height: 26px; border-radius: 999px; background: #cbd6e2; border: none; cursor: pointer; transition: background .2s; flex-shrink: 0; padding: 0; }
+  body.teacher-mode .tmode-switch { background: #2E9E60; }
+  .tmode-knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+  body.teacher-mode .tmode-knob { left: 23px; }
+
+  /* ── L9 additions ── */
+  .handson{display:flex;gap:14px;align-items:flex-start;background:#fff4e0;border:2px solid var(--gold);border-radius:12px;padding:16px 20px;margin-bottom:20px;}
+  .handson .ho-icon{font-size:26px;line-height:1;}
+  .handson .ho-body{font-size:14px;line-height:1.7;color:#4a3000;}
+  .handson b{font-family:'Nunito',sans-serif;color:#7a4e00;}
+
+  .concrete-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  @media(max-width:760px){.concrete-grid{grid-template-columns:1fr;}}
+  .concrete-card{border:2px solid #dde6ee;border-radius:12px;padding:16px 18px;background:#fff;}
+  .concrete-card .cc-icon{font-size:26px;}
+  .concrete-card h4{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;color:var(--navy);margin:6px 0 6px;}
+  .concrete-card p{font-size:13.5px;line-height:1.6;}
+  .concrete-card .cc-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--teal);}
+
+  .eqn{font-family:'Nunito',sans-serif;font-weight:900;color:var(--navy);background:#EBF4FF;border-radius:8px;padding:4px 10px;display:inline-block;}
+
+  .runner{background:var(--bg);border-radius:12px;padding:16px 18px;}
+  .runner input{width:66px;padding:8px;border:2px solid var(--teal);border-radius:8px;text-align:center;font-weight:900;font-size:16px;color:var(--navy);}
+  .seqline{font-family:'Nunito',sans-serif;font-weight:900;font-size:19px;color:var(--teal);margin:8px 0;word-break:break-word;}
+  .run-out{display:none;margin-top:12px;}
+  .run-out.show{display:block;animation:fadeIn .3s ease;}
+
+  .triwrap{background:var(--bg);border-radius:12px;padding:18px 14px;}
+  .triwrap svg{display:block;margin:0 auto;max-width:520px;width:100%;}
+  .tri-cap{font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;fill:var(--navy);}
+
+  /* algorithm matcher */
+  .eqchoice{display:block;width:100%;text-align:left;background:#fff;border:2px solid #cdd9e6;border-radius:10px;padding:12px 16px;margin:8px 0;font-family:'Nunito',sans-serif;font-weight:800;font-size:15.5px;color:var(--navy);cursor:pointer;transition:.15s;}
+  .eqchoice:hover{border-color:var(--navy);}
+  .eqchoice.sel{border-color:var(--green);background:#E3F6EC;}
+  .eqchoice.wrong{border-color:var(--coral);background:#fff0ee;}
+  .sem-msg{margin-top:8px;font-size:14.5px;font-weight:700;color:var(--muted);padding:10px 14px;border-radius:8px;background:var(--bg);}
+  .sem-msg.ok{background:#E3F6EC;color:#1a5030;}
+  .sem-msg.no{background:#fff0ee;color:#7a2010;}
+
+  /* connect strands */
+  .strands{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  @media(max-width:760px){.strands{grid-template-columns:1fr;}}
+  .strand{border-radius:12px;padding:16px 18px;color:#fff;}
+  .strand h4{margin:0 0 6px;font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;}
+  .strand p{margin:0;font-size:13px;line-height:1.55;opacity:.95;}
+  .strand.s-pat{background:linear-gradient(135deg,#2980B9,#2471A3);}
+  .strand.s-unk{background:linear-gradient(135deg,#7B4FBF,#6A3CB5);}
+  .strand.s-alg{background:linear-gradient(135deg,#0D7377,#14A0A5);}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-shapes">
+    <svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#fff">
+        <circle cx="120" cy="34" r="7"/>
+        <circle cx="106" cy="60" r="7"/><circle cx="134" cy="60" r="7"/>
+        <circle cx="92" cy="86" r="7"/><circle cx="120" cy="86" r="7"/><circle cx="148" cy="86" r="7"/>
+        <circle cx="78" cy="112" r="7"/><circle cx="106" cy="112" r="7"/><circle cx="134" cy="112" r="7"/><circle cx="162" cy="112" r="7"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <span class="hero-badge">Year 6 Mathematics &#183; Number, Algebra &amp; Patterns &#183; AC9M6A03</span>
+    <h1>Lesson 9:<br><span>Algorithms Everywhere &#8212; Generate, Predict, Connect</span></h1>
+    <p class="hero-sub">Number, Algebra &amp; Patterns Unit &#183; Term 3 &#183; Lesson 9 &#183; Putting the unit together</p>
+    <div class="hero-meta">
+      <span class="hero-chip">&#9201; ~60 min</span>
+      <span class="hero-chip">&#128314; Algorithms make patterns</span>
+      <span class="hero-chip">&#128302; Find the rule</span>
+      <span class="hero-chip">&#128279; Connect the whole unit</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-bar"><div class="nav-inner">
+  <button class="nav-tab active" id="tab-overview"  onclick="showSection('overview')"><span class="tab-icon">&#127968;</span>Overview</button>
+  <button class="nav-tab" id="tab-intentions" onclick="showSection('intentions')"><span class="tab-icon">&#127919;</span>Intentions</button>
+  <button class="nav-tab" id="tab-warmup"  onclick="showSection('warmup')"><span class="tab-icon">&#128293;</span>Warm-Up</button>
+  <button class="nav-tab" id="tab-build"   onclick="showSection('build')"><span class="tab-icon">&#128314;</span>Build</button>
+  <button class="nav-tab" id="tab-connect" onclick="showSection('connect')"><span class="tab-icon">&#128279;</span>Connect</button>
+  <button class="nav-tab" id="tab-practice" onclick="showSection('practice')"><span class="tab-icon">&#128256;</span>Practice</button>
+  <button class="nav-tab" id="tab-exit"    onclick="showSection('exit')"><span class="tab-icon">&#127903;</span>Exit</button>
+</div></nav>
+
+<!-- === TEACHER MODE TOGGLE === -->
+<div class="tmode-bar">
+  <span class="tmode-label">&#128105;&#8205;&#127979; Teacher Mode: <span class="tmode-state" id="tmode-state">OFF</span></span>
+  <button class="tmode-switch" id="tmode-switch" onclick="toggleTeacherMode()" aria-label="Toggle teacher mode"><span class="tmode-knob"></span></button>
+</div>
+
+<main class="main">
+
+<!-- ===== OVERVIEW ===== -->
+<section class="section active" id="overview">
+  <div class="inquiry-banner">
+    <div class="ib-label">&#128204; Unit Inquiry Question</div>
+    <p>"How can we use <span>rules and algorithms</span> to describe growing patterns, find unknown values, and predict what comes next?"</p>
+  </div>
+
+  <div class="card student-only" style="border:2px dashed #cbd6e2;box-shadow:none;background:#f7fafc;">
+    <p style="font-size:15px;line-height:1.7;margin:0;">&#128075; <strong>Students:</strong> this is the last lesson of the unit &#8212; we pull the big ideas together. Use the tabs to move through it. Your teacher has extra planning notes hidden in this view.</p>
+  </div>
+
+  <div class="card teacher-only">
+    <div class="card-title"><div class="icon" style="background:#EBF4FF;">&#128203;</div>Lesson Flow &#8212; how this runs</div>
+    <p class="p" style="margin-bottom:8px;color:var(--muted);">The capstone of the unit. Students use an algorithm to <strong>generate a famous growing pattern</strong> (triangular numbers), find its rule, predict far terms, and connect the three big ideas: <strong>patterns, unknown values</strong> and <strong>algorithms</strong>.</p>
+    <div class="teach-steps">
+      <div class="teach-step"><div class="step-num">1</div><div class="step-body">
+        <div class="step-title">Warm-Up &#8212; interleaved retrieval</div>
+        <div class="step-desc">One question from each strand of the unit: an algorithm, a pattern rule, and an unknown.</div>
+        <div class="teacher-note teacher-only"><strong>&#128204; Pull it together</strong>The three warm-up questions deliberately span the whole unit. Name the link: all three are about <em>rules</em> &#8212; describing them, using them, and reversing them.</div>
+        <span class="step-time">&#9201; 8 min</span>
+      </div></div>
+      <div class="teach-step"><div class="step-num">2</div><div class="step-body">
+        <div class="step-title">Build &#8212; an algorithm that makes a pattern (concrete &#8594; digital)</div>
+        <div class="step-desc">Build triangular numbers with counters, then run the algorithm on screen, find the rule, and predict the 10th term.</div>
+        <div class="teacher-note teacher-only"><strong>&#128204; Algorithms &#8596; patterns</strong>This is the key connection of the lesson: the algorithm <em>generates</em> the pattern, and the rule lets us <em>jump</em> to any term without listing them all. Both describe the same growth.</div>
+        <span class="step-time">&#9201; 20 min</span>
+      </div></div>
+      <div class="teach-step"><div class="step-num">3</div><div class="step-body">
+        <div class="step-title">Connect &#8212; the whole unit</div>
+        <div class="step-desc">Match a set to the algorithm that made it, then map how patterns, unknown values and algorithms all answer the inquiry question.</div>
+        <div class="teacher-note teacher-only"><strong>&#128204; Answer the inquiry</strong>Have students say, in their own words, how rules and algorithms let us describe growth, find unknowns, and predict. This is the unit's through-line.</div>
+        <span class="step-time">&#9201; 16 min</span>
+      </div></div>
+      <div class="teach-step"><div class="step-num">4</div><div class="step-body">
+        <div class="step-title">Practice &#8212; choose your path</div>
+        <div class="step-desc">Generate sets, find rules and predict far terms, then branch to square numbers and figurate patterns (extension) or scaffolded generating (support).</div>
+        <span class="step-time">&#9201; 10 min</span>
+      </div></div>
+      <div class="teach-step"><div class="step-num">5</div><div class="step-body">
+        <div class="step-title">Exit Ticket &#8212; capstone</div>
+        <div class="step-desc">Use an algorithm to generate a set, find a rule, predict a far term, and describe the pattern.</div>
+        <span class="step-time">&#9201; 6 min</span>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card teacher-only">
+    <div class="card-title"><div class="icon" style="background:#E3F6EC;">&#128230;</div>Materials &#8212; a mix of concrete &amp; digital</div>
+    <ul class="styled-list">
+      <li data-icon="&#128183;">Counters &#8212; for building triangular and square number arrangements</li>
+      <li data-icon="&#128207;">Grid paper &#8212; for square numbers and recording sets</li>
+      <li data-icon="&#128196;">Mini-whiteboards for rules and predictions</li>
+      <li data-icon="&#128187;">This lesson file &#8212; triangular-number machine and algorithm matcher (projected or on devices)</li>
+    </ul>
+    <div class="vocab">
+      <h4>&#128477; Maths words for today</h4>
+      <div class="vocab-grid">
+        <div><b>generate</b> &#8212; make a set of numbers by following a rule</div>
+        <div><b>triangular number</b> &#8212; 1, 3, 6, 10, &#8230; (dots in a triangle)</div>
+        <div><b>predict</b> &#8212; find a far term using the rule, not by listing</div>
+        <div><b>connect</b> &#8212; see how the ideas of the unit fit together</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card teacher-only">
+    <div class="card-title"><div class="icon" style="background:#f5f0ff;">&#128279;</div>Curriculum link</div>
+    <span class="acara-tag">AC9M6A03</span> <span class="acara-tag">AC9M6A01</span>
+    <p class="p" style="margin-top:12px;margin-bottom:0;"><strong>AC9M6A03</strong> &#8212; create and use algorithms&#8230; to generate sets of numbers; identify, interpret and explain emerging patterns. This capstone also revisits <strong>AC9M6A01</strong> (rules for growing patterns) to connect the unit.</p>
+  </div>
+</section>
+
+<!-- ===== INTENTIONS ===== -->
+<section class="section" id="intentions">
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#EBF4FF;">&#127919;</div>Learning Intentions &amp; Success Criteria</div>
+    <div class="li-grid">
+      <div class="li-card intentions">
+        <h3>&#127919; We are learning to&#8230;</h3>
+        <div class="li-item"><span class="li-dot">1</span><span>Use an algorithm to generate a growing pattern.</span></div>
+        <div class="li-item"><span class="li-dot">2</span><span>Find the rule and use it to predict far terms.</span></div>
+        <div class="li-item"><span class="li-dot">3</span><span>Connect patterns, unknowns and algorithms.</span></div>
+      </div>
+      <div class="li-card criteria">
+        <h3>&#10003; At standard &#8212; I can&#8230;</h3>
+        <div class="li-item"><span class="li-dot">&#10003;</span><span>Follow an algorithm to generate a set of numbers.</span></div>
+        <div class="li-item"><span class="li-dot">&#10003;</span><span>Describe the rule and use it to find a later term.</span></div>
+        <div class="li-item"><span class="li-dot">&#10003;</span><span>Explain the emerging pattern.</span></div>
+      </div>
+    </div>
+    <div class="li-grid" style="margin-top:20px;">
+      <div class="li-card criteria above">
+        <h3>&#128640; Above standard &#8212; I can&#8230;</h3>
+        <div class="li-item"><span class="li-dot">&#9733;</span><span>Predict any term using a rule, without listing them all.</span></div>
+        <div class="li-item"><span class="li-dot">&#9733;</span><span>Connect an algorithm, its rule and its pattern.</span></div>
+        <div class="li-item"><span class="li-dot">&#9733;</span><span>Explain how the whole unit answers the inquiry question.</span></div>
+      </div>
+      <div class="li-card intentions" style="background:linear-gradient(135deg,#FFFDE6,#FFF3C4);border-left-color:var(--gold);">
+        <h3 style="color:#7a4e00;">&#128172; Sentence frames</h3>
+        <div class="li-item"><span class="li-dot" style="background:var(--gold);color:#4a3000;">&#8221;</span><span>"The algorithm adds &#8230; each time, so the rule is &#8230;"</span></div>
+        <div class="li-item"><span class="li-dot" style="background:var(--gold);color:#4a3000;">&#8221;</span><span>"To find the 20th term I can &#8230;"</span></div>
+        <div class="li-item"><span class="li-dot" style="background:var(--gold);color:#4a3000;">&#8221;</span><span>"Patterns, unknowns and algorithms all use &#8230;"</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WARM-UP ===== -->
+<section class="section" id="warmup">
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#FFF9E6;">&#128293;</div>Warm-Up &#8212; the whole unit, mixed!</div>
+    <p class="p">One question from each big idea of the unit. Notice how all three are about <strong>rules</strong>.</p>
+
+    <div class="problem" style="border-left-color:#0D7377;">
+      <div class="pnum">1 &#8212; algorithm</div>
+      <p class="ptext">Follow the algorithm: start at <strong>2</strong>, <strong>&#215; 2</strong> each step. Write the first 4 numbers.</p>
+      <button class="reveal-btn answer-btn" onclick="toggleReveal('wu1')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+      <div class="reveal-content answer-content" id="wu1"><strong>2, 4, 8, 16.</strong></div>
+    </div>
+
+    <div class="problem" style="border-left-color:var(--s1);">
+      <div class="pnum">2 &#8212; pattern rule</div>
+      <p class="ptext">A pattern goes <strong>4, 7, 10, 13, &#8230;</strong> What is the rule?</p>
+      <button class="reveal-btn answer-btn" onclick="toggleReveal('wu2')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+      <div class="reveal-content answer-content" id="wu2">Add <strong>3</strong> each time. As a rule: <strong>3 &#215; position + 1</strong>.</div>
+    </div>
+
+    <div class="problem" style="border-left-color:var(--purple);">
+      <div class="pnum">3 &#8212; unknown value</div>
+      <p class="ptext">Find &#9633;: <strong>4 &#215; &#9633; = 20</strong></p>
+      <button class="reveal-btn answer-btn" onclick="toggleReveal('wu3')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+      <div class="reveal-content answer-content" id="wu3">&#9633; = <strong>5</strong> (20 &#247; 4).</div>
+    </div>
+
+    <div class="keypt"><b>&#128161; The through-line &#8212;</b> patterns, unknowns and algorithms all rely on <strong>rules</strong>: we describe them, reverse them, and follow them to predict what comes next.</div>
+  </div>
+</section>
+
+<!-- ===== BUILD ===== -->
+<section class="section" id="build">
+  <div class="handson">
+    <div class="ho-icon">&#9995;</div>
+    <div class="ho-body"><b>Build the triangles first.</b> With counters, make a triangle of 1, then 3, then 6, then 10. Each time you add a <em>new bottom row</em> with one more counter than the last. Count the totals as you go.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#E3F6EC;">&#128314;</div>An algorithm that makes a pattern &#8212; triangular numbers</div>
+    <p class="p">This algorithm grows a triangle of dots. Each total is a <strong>triangular number</strong>.</p>
+    <div class="triwrap">
+      <svg viewBox="0 0 520 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#0D7377">
+          <circle cx="55" cy="34" r="6"/>
+          <circle cx="175" cy="28" r="6"/><circle cx="164" cy="50" r="6"/><circle cx="186" cy="50" r="6"/>
+          <circle cx="300" cy="22" r="6"/><circle cx="289" cy="44" r="6"/><circle cx="311" cy="44" r="6"/><circle cx="278" cy="66" r="6"/><circle cx="300" cy="66" r="6"/><circle cx="322" cy="66" r="6"/>
+          <circle cx="440" cy="18" r="6"/><circle cx="429" cy="40" r="6"/><circle cx="451" cy="40" r="6"/><circle cx="418" cy="62" r="6"/><circle cx="440" cy="62" r="6"/><circle cx="462" cy="62" r="6"/><circle cx="407" cy="84" r="6"/><circle cx="429" cy="84" r="6"/><circle cx="451" cy="84" r="6"/><circle cx="473" cy="84" r="6"/>
+        </g>
+        <text class="tri-cap" x="55"  y="120" text-anchor="middle">1</text>
+        <text class="tri-cap" x="175" y="120" text-anchor="middle">3</text>
+        <text class="tri-cap" x="300" y="120" text-anchor="middle">6</text>
+        <text class="tri-cap" x="440" y="120" text-anchor="middle">10</text>
+      </svg>
+    </div>
+    <div class="algo" style="background:#0f2747;border-radius:12px;padding:16px 20px;color:#dfe9f5;margin:14px 0;">
+      <div style="font-family:'Nunito',sans-serif;color:#fff;font-weight:900;margin-bottom:8px;font-size:15px;">The triangular-number machine</div>
+      <ol style="margin:0;padding-left:22px;">
+        <li style="margin:6px 0;">Start with a total of <strong>1</strong>.</li>
+        <li style="margin:6px 0;">Add the <strong>next counting number</strong> (so +2, then +3, then +4 &#8230;).</li>
+        <li style="margin:6px 0;color:#14A0A5;font-weight:800;">Repeat to make as many terms as you like.</li>
+      </ol>
+    </div>
+    <div class="runner">
+      <button class="btn-check" onclick="TN.run()">&#9654; Run the algorithm</button>
+      <div class="run-out" id="tn-out">
+        <div class="seqline" id="tn-seq"></div>
+        <p class="p" id="tn-steps" style="margin:0 0 10px;color:var(--muted);font-size:13.5px;"></p>
+        <div style="font-family:'Nunito',sans-serif;font-weight:700;color:var(--navy);">Predict the <strong>10th</strong> triangular number: <input id="tn-pred" inputmode="numeric" placeholder="?" style="width:66px;padding:7px;border:2px solid #cdd9e6;border-radius:8px;text-align:center;font-weight:800;"> <button class="btn-check" onclick="TN.check()" style="margin-left:6px;">Check</button></div>
+        <div class="feedback" id="tn-fb"></div>
+      </div>
+    </div>
+    <button class="reveal-btn show-btn" onclick="toggleReveal('tn-rule')" style="margin-top:12px;"><span>&#128273; The rule &#8212; jump to any term</span><span class="reveal-arrow">&#9660;</span></button>
+    <div class="reveal-content show-content" id="tn-rule">
+      The <strong>n</strong>th triangular number is <strong>n &#215; (n + 1) &#247; 2</strong>. So the 10th is 10 &#215; 11 &#247; 2 = <strong>55</strong> &#8212; found in one step, without listing them all. That is the power of a <em>rule</em>.
+    </div>
+    <div class="teacher-note teacher-only"><strong>&#128204; The big connection</strong>The <em>algorithm</em> generates the pattern term by term; the <em>rule</em> jumps straight to any term. Both describe the same growth &#8212; this links AC9M6A03 back to AC9M6A01.</div>
+  </div>
+</section>
+
+<!-- ===== CONNECT ===== -->
+<section class="section" id="connect">
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#EBF4FF;">&#128270;</div>Which algorithm made this set?</div>
+    <p class="p">A machine produced this set of numbers:</p>
+    <div class="eqn" style="font-size:18px;display:block;margin:6px 0 12px;">2, 5, 8, 11, 14, &#8230;</div>
+    <p class="p">Which algorithm made it?</p>
+    <button class="eqchoice" onclick="matchAlg(this,true)">Start at 2, then add 3 each time</button>
+    <button class="eqchoice" onclick="matchAlg(this,false)">Start at 2, then multiply by 3 each time</button>
+    <button class="eqchoice" onclick="matchAlg(this,false)">Start at 3, then add 2 each time</button>
+    <div class="sem-msg" id="ma-msg">Pick the algorithm that makes the set.</div>
+    <button class="reveal-btn show-btn" onclick="toggleReveal('ma-note')" style="margin-top:10px;"><span>&#128273; The rule</span><span class="reveal-arrow">&#9660;</span></button>
+    <div class="reveal-content show-content" id="ma-note">The step is <strong>+3</strong>, and as a rule the nth term is <strong>3 &#215; n &#8722; 1</strong> (check: 3 &#215; 1 &#8722; 1 = 2 &#10003;). Multiplying by 3 would give 2, 6, 18 &#8230;; starting at 3 would give 3, 5, 7 &#8230;</div>
+    <div class="teacher-note teacher-only"><strong>&#128204; Read the emerging pattern</strong>Working <em>backwards</em> from a set to its algorithm is the "interpret and explain emerging patterns" skill. Push for the rule, not just the step.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#f5f0ff;">&#128279;</div>The whole unit, connected</div>
+    <p class="p">Three big ideas &#8212; all powered by <strong>rules</strong>:</p>
+    <div class="strands">
+      <div class="strand s-pat"><h4>&#128200; Growing patterns</h4><p>We described how things grow and found a rule to predict <em>any</em> term.</p></div>
+      <div class="strand s-unk"><h4>&#9878; Unknown values</h4><p>We kept equations balanced and worked backwards to find a missing number.</p></div>
+      <div class="strand s-alg"><h4>&#129302; Algorithms</h4><p>We followed and created step-by-step rules to generate whole sets of numbers.</p></div>
+    </div>
+    <div class="keypt" style="margin-top:16px;"><b>&#128302; Back to our inquiry &#8212;</b> "How can we use rules and algorithms to describe growing patterns, find unknown values, and predict what comes next?" In your own words: <em>how would you answer it now?</em></div>
+  </div>
+</section>
+
+<!-- ===== PRACTICE ===== -->
+<section class="section" id="practice">
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#E3F6EC;">&#128256;</div>Practice &#8212; choose your own path</div>
+    <div class="diff-intro"><p>Everyone does the Core set. Then choose more challenge or some support &#8212; <strong>all paths are good paths.</strong></p></div>
+
+    <div class="diff-level core">
+      <div class="diff-hdr"><span class="diff-badge">Core</span><span class="diff-title">Generate, find the rule, predict</span></div>
+      <div class="diff-sub"><span class="se-tag se-c">C Standard</span>Using algorithms and rules together.</div>
+      <div class="diff-q">
+        <div class="diff-qnum">Q1</div>
+        <p>Algorithm: start at <strong>1</strong>, <strong>add 2</strong> each step. Write 5 numbers. What kind of numbers are they?</p>
+        <button class="reveal-btn answer-btn" onclick="toggleReveal('p1')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+        <div class="reveal-content answer-content" id="p1"><strong>1, 3, 5, 7, 9</strong> &#8212; the odd numbers. Rule: 2 &#215; position &#8722; 1.</div>
+      </div>
+      <div class="diff-q">
+        <div class="diff-qnum">Q2</div>
+        <p>A set is <strong>5, 8, 11, 14, &#8230;</strong> What is the rule, and what is the <strong>10th</strong> term?</p>
+        <button class="reveal-btn answer-btn" onclick="toggleReveal('p2')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+        <div class="reveal-content answer-content" id="p2">Step +3; rule = 3 &#215; position + 2. 10th term = 3 &#215; 10 + 2 = <strong>32</strong>.</div>
+      </div>
+      <div class="diff-q">
+        <div class="diff-qnum">Q3</div>
+        <p>Triangular numbers: <strong>1, 3, 6, 10, 15, &#8230;</strong> What is the next term, and how does it grow?</p>
+        <button class="reveal-btn answer-btn" onclick="toggleReveal('p3')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+        <div class="reveal-content answer-content" id="p3">Next is <strong>21</strong> (add 6). It grows by adding the next counting number each time.</div>
+      </div>
+    </div>
+
+    <div class="diff-gate">
+      <span class="diff-gate-q">&#9995; How did the Core go?</span>
+      <button class="gate-btn got"  onclick="openBranch('branch-ext')">&#9989; Got it &#8212; more challenge</button>
+      <button class="gate-btn help" onclick="openBranch('branch-sup')">&#129300; I'd like some support</button>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="diff-branch" id="branch-sup">
+      <div class="diff-level sup">
+        <div class="diff-hdr"><span class="diff-badge">Support</span><span class="diff-title">Follow and spot the step</span></div>
+        <div class="diff-sub"><span class="se-tag se-d">D Standard</span>Generating a set and naming the step.</div>
+        <div class="diff-q">
+          <div class="diff-qnum">S1</div>
+          <p>Algorithm: start at <strong>2</strong>, <strong>add 5</strong> each step. Write 4 numbers.</p>
+          <div class="frame"><strong>&#128172; Frame</strong>"Start 2. Add 5 to get ___. Add 5 again to get ___ &#8230;"</div>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('s1')"><span>&#128274; Check</span><span class="reveal-arrow">&#9660;</span></button>
+          <div class="reveal-content answer-content" id="s1"><strong>2, 7, 12, 17.</strong></div>
+        </div>
+        <div class="diff-q">
+          <div class="diff-qnum">S2</div>
+          <p>A set is <strong>3, 6, 9, 12</strong>. What is added each time?</p>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('s2')"><span>&#128274; Check</span><span class="reveal-arrow">&#9660;</span></button>
+          <div class="reveal-content answer-content" id="s2">Add <strong>3</strong> each time.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTENSION -->
+    <div class="diff-branch" id="branch-ext">
+      <div class="diff-level ext">
+        <div class="diff-hdr"><span class="diff-badge">Extension</span><span class="diff-title">Square &amp; figurate numbers</span></div>
+        <div class="diff-sub"><span class="se-tag se-b">B Standard</span>Finding rules and predicting far terms.</div>
+        <div class="diff-q">
+          <div class="diff-qnum">E1 &#8212; square numbers</div>
+          <p>Square numbers go <strong>1, 4, 9, 16, &#8230;</strong> What is the rule, and the <strong>10th</strong> term?</p>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('e1')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+          <div class="reveal-content answer-content" id="e1">Rule: position &#215; position (n &#215; n). 10th = 10 &#215; 10 = <strong>100</strong>.</div>
+        </div>
+        <div class="diff-q">
+          <div class="diff-qnum">E2 &#8212; jump to a term</div>
+          <p>Use the triangular rule (n &#215; (n + 1) &#247; 2) to find the <strong>6th</strong> triangular number.</p>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('e2')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+          <div class="reveal-content answer-content" id="e2">6 &#215; 7 &#247; 2 = <strong>21</strong>.</div>
+        </div>
+        <div class="diff-q">
+          <div class="diff-qnum">E3 &#8212; describe it</div>
+          <p>A set is <strong>2, 6, 12, 20, 30, &#8230;</strong> Look at the differences. What is the next term?</p>
+          <button class="reveal-btn hint-btn" onclick="toggleReveal('e3h')"><span>&#128161; Hint</span><span class="reveal-arrow">&#9660;</span></button>
+          <div class="reveal-content hint-content" id="e3h">The differences are +4, +6, +8, +10 &#8230; they grow by 2 each time.</div>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('e3')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+          <div class="reveal-content answer-content" id="e3">Next difference is +12, so the next term is <strong>42</strong>. (These are n &#215; (n + 1).)</div>
+        </div>
+        <div class="diff-gate"><span class="diff-gate-q">Ready for the deep challenge? &#128640;</span><button class="gate-btn got" onclick="openBranch('branch-deep')">&#9989; Yes</button></div>
+      </div>
+    </div>
+
+    <!-- DEEP -->
+    <div class="diff-branch" id="branch-deep">
+      <div class="diff-level deep">
+        <div class="diff-hdr"><span class="diff-badge">Deep Challenge</span><span class="diff-title">Predict far, design &amp; connect</span></div>
+        <div class="diff-sub"><span class="se-tag se-a">A Standard</span>Reasoning across the whole unit.</div>
+        <div class="diff-q">
+          <div class="diff-qnum">&#9733;1 &#8212; predict far</div>
+          <p>Use the triangular rule to find the <strong>20th</strong> triangular number.</p>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('d1')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+          <div class="reveal-content answer-content" id="d1">20 &#215; 21 &#247; 2 = <strong>210</strong>.</div>
+        </div>
+        <div class="diff-q">
+          <div class="diff-qnum">&#9733;2 &#8212; design</div>
+          <p>Write an algorithm that generates the <strong>square numbers</strong> (1, 4, 9, 16, &#8230;).</p>
+          <button class="reveal-btn hint-btn" onclick="toggleReveal('d2')"><span>&#128161; Example</span><span class="reveal-arrow">&#9660;</span></button>
+          <div class="reveal-content hint-content" id="d2">One way: "For each position n, work out n &#215; n." Another: "Start at 1; add the next odd number each time" (1, +3, +5, +7 &#8230; gives 1, 4, 9, 16). Both work!</div>
+        </div>
+        <div class="diff-q">
+          <div class="diff-qnum">&#9733;3 &#8212; connect</div>
+          <p>In a few sentences, explain how a <strong>pattern</strong>, its <strong>rule</strong>, and an <strong>algorithm</strong> are three ways of describing the same growth.</p>
+          <button class="reveal-btn show-btn" onclick="toggleReveal('d3')"><span>&#128273; A sample answer</span><span class="reveal-arrow">&#9660;</span></button>
+          <div class="reveal-content show-content" id="d3">The <strong>pattern</strong> is the set of numbers; the <strong>algorithm</strong> is the steps that make them one by one; the <strong>rule</strong> is a shortcut to jump to any term. All three describe the same growth &#8212; just from different angles.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXIT ===== -->
+<section class="section" id="exit">
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#FFF9E6;">&#127903;</div>Exit Ticket &#8212; capstone</div>
+    <p class="p">Bring the unit together in one task.</p>
+    <div class="diff-q" style="background:var(--bg);border-left-color:var(--gold);">
+      <p style="font-weight:700;">Algorithm: start at <strong>4</strong>, <strong>add 3</strong> each step.<br>
+      (a) Write the first 5 numbers. &nbsp; (b) What is the rule? &nbsp; (c) Predict the 10th term. &nbsp; (d) In one sentence: how do rules help us predict what comes next?</p>
+      <button class="reveal-btn answer-btn" onclick="toggleReveal('ex1')"><span>&#128274; Answer</span><span class="reveal-arrow">&#9660;</span></button>
+      <div class="reveal-content answer-content" id="ex1">(a) 4, 7, 10, 13, 16. (b) Rule: 3 &#215; position + 1. (c) 3 &#215; 10 + 1 = <strong>31</strong>. (d) A rule lets us jump straight to any term without listing them all.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#E3F6EC;">&#127881;</div>That's the unit!</div>
+    <p class="p" style="margin-bottom:0;">You can describe <strong>growing patterns</strong>, find <strong>unknown values</strong>, and create and use <strong>algorithms</strong> &#8212; and you have seen how they all connect. Next we'll <strong>review</strong> the whole unit and get ready to show what you can do.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+  function toggleTeacherMode() {
+    const on = document.body.classList.toggle('teacher-mode');
+    document.getElementById('tmode-state').textContent = on ? 'ON' : 'OFF';
+  }
+
+  function showSection(id){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+    const sec=document.getElementById(id), tab=document.getElementById('tab-'+id);
+    if(sec) sec.classList.add('active');
+    if(tab) tab.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function toggleReveal(id){
+    const el=document.getElementById(id); if(!el) return;
+    el.classList.toggle('open');
+    document.querySelectorAll('[onclick*="'+id+'"]').forEach(b=>{
+      const arr=b.querySelector('.reveal-arrow');
+      if(arr) arr.style.transform=el.classList.contains('open')?'rotate(180deg)':'';
+    });
+  }
+
+  /* ── Triangular-number machine ── */
+  const TN=(function(){
+    function run(){
+      const seq=[]; let total=0;
+      for(let n=1;n<=6;n++){ total+=n; seq.push(total); }
+      document.getElementById('tn-seq').textContent=seq.join(', ')+', \u2026';
+      document.getElementById('tn-steps').textContent='Each step adds the next counting number: +1, then +2, +3, +4, +5 \u2026';
+      document.getElementById('tn-out').classList.add('show');
+      document.getElementById('tn-fb').classList.remove('show');
+      document.getElementById('tn-pred').value='';
+    }
+    function check(){
+      const v=parseInt(document.getElementById('tn-pred').value,10);
+      const fb=document.getElementById('tn-fb');
+      if(isNaN(v)) fb.innerHTML='\u270D Type your prediction, then press Check.';
+      else if(v===55) fb.innerHTML='\u2705 Yes! The 10th triangular number is 55 (1+2+3+\u2026+10, or 10\u00D711\u00F72).';
+      else fb.innerHTML='\u274C Not yet \u2014 keep adding (\u2026 +7, +8, +9, +10), or use 10\u00D711\u00F72.';
+      fb.classList.add('show');
+    }
+    return {run,check};
+  })();
+
+  /* ── Algorithm matcher ── */
+  function matchAlg(btn, correct){
+    document.querySelectorAll('.eqchoice').forEach(b=>b.classList.remove('sel','wrong'));
+    const msg=document.getElementById('ma-msg');
+    if(correct){
+      btn.classList.add('sel');
+      msg.className='sem-msg ok';
+      msg.innerHTML='\u2705 Yes! Start at 2 and add 3 each time: 2, 5, 8, 11, 14 \u2026';
+    } else {
+      btn.classList.add('wrong');
+      msg.className='sem-msg no';
+      msg.textContent='Not quite \u2014 check what changes from one number to the next, and where it starts. Try again.';
+    }
+  }
+
+  function openBranch(id){
+    const sup=['branch-sup'], extChain=['branch-ext','branch-deep'];
+    if(extChain.includes(id)) sup.forEach(b=>{const el=document.getElementById(b); if(el) el.classList.remove('open');});
+    else if(sup.includes(id)) extChain.forEach(b=>{const el=document.getElementById(b); if(el) el.classList.remove('open');});
+    const t=document.getElementById(id);
+    if(t){ t.classList.add('open'); setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),50); }
+  }
+
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.reveal-content.open').forEach(el=>el.classList.remove('open')); });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 6 Maths — Number, Patterns &amp; Algebra</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B3A6B; --teal:#0D7377; --gold:#E8B84B; --bg:#F0F4F8;
+    --white:#FFFFFF; --text:#1a2a3a; --muted:#5a7080; --line:#d8e0ea;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  h1,h2{font-family:'Nunito',sans-serif;line-height:1.2}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  header{
+    background:var(--navy);color:#fff;padding:40px 20px 48px;position:relative;overflow:hidden;
+  }
+  header::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 72% 20%,rgba(232,184,75,0.28) 0%,transparent 55%),
+               radial-gradient(ellipse at 12% 85%,rgba(13,115,119,0.35) 0%,transparent 50%);
+    pointer-events:none;
+  }
+  .hero{max-width:880px;margin:0 auto;position:relative}
+  .badge{
+    background:var(--gold);color:var(--navy);font-family:'Nunito',sans-serif;font-weight:900;
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:999px;
+    display:inline-block;margin-bottom:12px;
+  }
+  h1{font-weight:900;font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:8px}
+  h1 span{color:var(--gold)}
+  .hero p{color:rgba(255,255,255,0.78);font-weight:600;max-width:640px}
+  .wrap{max-width:880px;margin:0 auto;padding:40px 20px 80px}
+  section h2{
+    font-weight:900;font-size:1.25rem;margin:0 0 16px;padding-bottom:8px;
+    border-bottom:3px solid var(--navy);
+  }
+  .card-list{list-style:none;display:grid;gap:12px}
+  .card-list li{
+    background:var(--white);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 4px 24px rgba(27,58,107,0.08);transition:border-color .15s,box-shadow .15s;
+  }
+  .card-list li:hover{border-color:var(--teal);box-shadow:0 8px 32px rgba(27,58,107,0.12)}
+  .card-list a{display:block;padding:16px 20px;color:var(--text);text-decoration:none}
+  .card-list a:hover{text-decoration:none}
+  .lesson-num{
+    display:inline-block;font-family:'Nunito',sans-serif;font-weight:900;font-size:.72rem;
+    letter-spacing:.08em;text-transform:uppercase;background:rgba(13,115,119,0.12);
+    color:var(--teal);padding:2px 10px;border-radius:999px;margin-bottom:6px;
+  }
+  .lesson-num.revision{background:rgba(232,184,75,0.25);color:#9a6f00}
+  .card-list .title{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.05rem;margin:0 0 4px}
+  .card-list .file{font-size:.85rem;color:var(--muted);margin:0}
+  footer{text-align:center;color:var(--muted);font-size:.9rem;padding-top:24px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <span class="badge">Year 6 · NSW</span>
+    <h1>Number, Patterns <span>&amp;</span> Algebra</h1>
+    <p>Interactive lesson pages — patterns, unknowns, brackets, and algorithms.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Lessons</h2>
+    <ul class="card-list">
+      <li>
+        <a href="Y6_NAP_L1_Growing_Patterns_v3.html">
+          <span class="lesson-num">Lesson 1</span>
+          <p class="title">Growing Patterns — Noticing &amp; Describing</p>
+          <p class="file">Y6_NAP_L1_Growing_Patterns_v3.html</p>
+        </a>
+      </li>
+      <li>
+        <a href="Y6_NAP_L2_Finding_The_Rule_v3.html">
+          <span class="lesson-num">Lesson 2</span>
+          <p class="title">Finding &amp; Explaining the Rule (LESR)</p>
+          <p class="file">Y6_NAP_L2_Finding_The_Rule_v3.html</p>
+        </a>
+      </li>
+      <li>
+        <a href="Y6_NAP_L3_Patterns_Fractions_Decimals_v2.html">
+          <span class="lesson-num">Lesson 3</span>
+          <p class="title">Patterns with Fractions &amp; Decimals</p>
+          <p class="file">Y6_NAP_L3_Patterns_Fractions_Decimals_v2.html</p>
+        </a>
+      </li>
+      <li>
+        <a href="Y6_NAP_L4_Finding_Unknown_Values.html">
+          <span class="lesson-num">Lesson 4</span>
+          <p class="title">Finding Unknown Values</p>
+          <p class="file">Y6_NAP_L4_Finding_Unknown_Values.html</p>
+        </a>
+      </li>
+      <li>
+        <a href="Y6_NAP_L5_Brackets_Working_Smarter.html">
+          <span class="lesson-num">Lesson 5</span>
+          <p class="title">Brackets &amp; Working Smarter</p>
+          <p class="file">Y6_NAP_L5_Brackets_Working_Smarter.html</p>
+        </a>
+      </li>
+      <li>
+        <a href="Y6_NAP_L6_Unknowns_Real_World.html">
+          <span class="lesson-num">Lesson 6</span>
+          <p class="title">Unknowns in the Real World</p>
+          <p class="file">Y6_NAP_L6_Unknowns_Real_World.html</p>
+        </a>
+      </li>
+      <li>
+        <a href="Y6_NAP_L7_Algorithms_Step_Rules.html">
+          <span class="lesson-num">Lesson 7</span>
+          <p class="title">Algorithms — Step-by-Step Rules</p>
+          <p class="file">Y6_NAP_L7_Algorithms_Step_Rules.html</p>
+        </a>
+      </li>
+      <li>
+        <a href="Y6_NAP_L8_Create_Algorithms_Flowcharts.html">
+          <span class="lesson-num">Lesson 8</span>
+          <p class="title">Create Algorithms &amp; Flowcharts</p>
+          <p class="file">Y6_NAP_L8_Create_Algorithms_Flowcharts.html</p>
+        </a>
+      </li>
+      <li>
+        <a href="Y6_NAP_L9_Algorithms_Everywhere.html">
+          <span class="lesson-num">Lesson 9</span>
+          <p class="title">Algorithms Everywhere</p>
+          <p class="file">Y6_NAP_L9_Algorithms_Everywhere.html</p>
+        </a>
+      </li>
+      <li>
+        <a href="Y6_NAP_L10_Unit_Revision.html">
+          <span class="lesson-num revision">Unit Revision</span>
+          <p class="title">Patterns, Unknowns &amp; Algorithms</p>
+          <p class="file">Y6_NAP_L10_Unit_Revision.html</p>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Year 6 Maths · Number, Patterns &amp; Algebra</p>
+  </footer>
+</main>
+</body>
+</html>

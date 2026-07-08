@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 6 Maths — Lesson 3: Patterns with Fractions &amp; Decimals</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B3A6B; --teal:#0D7377; --teal2:#14A0A5; --gold:#E8B84B; --coral:#E8654B;
+    --green:#2E9E60; --purple:#7B4FBF; --bg:#F0F4F8; --white:#FFFFFF; --text:#1a2a3a; --muted:#5a7080;
+    --s1:#2980B9; --radius:16px; --shadow:0 4px 24px rgba(27,58,107,0.10); --shadow-lg:0 8px 40px rgba(27,58,107,0.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+  /* HERO */
+  .hero{background:var(--navy);position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 72% 20%,rgba(232,184,75,0.32) 0%,transparent 55%),radial-gradient(ellipse at 12% 85%,rgba(13,115,119,0.42) 0%,transparent 50%);pointer-events:none;}
+  .hero-inner{position:relative;max-width:1100px;margin:0 auto;padding:46px 32px 38px;}
+  .hero-badge{background:var(--gold);color:var(--navy);font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:999px;display:inline-block;margin-bottom:12px;}
+  .hero h1{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(26px,4vw,42px);color:#fff;line-height:1.15;margin-bottom:8px;}
+  .hero h1 span{color:var(--gold);}
+  .hero-sub{color:rgba(255,255,255,0.75);font-size:15px;font-weight:600;}
+  .hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+  .hero-chip{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);font-size:13px;font-weight:600;padding:5px 14px;border-radius:999px;}
+  .hero-shapes{position:absolute;right:24px;top:0;bottom:0;width:240px;opacity:0.13;pointer-events:none;display:flex;align-items:center;}
+  .hero-shapes svg{width:100%;}
+
+  /* NAV */
+  .nav-bar{background:var(--white);border-bottom:2px solid #dde6ee;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(27,58,107,0.07);}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;}
+  .nav-inner::-webkit-scrollbar{display:none;}
+  .nav-tab{flex-shrink:0;padding:15px 20px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--muted);background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap;margin-bottom:-2px;}
+  .nav-tab:hover{color:var(--teal);}
+  .nav-tab.active{color:var(--navy);border-bottom-color:var(--teal);}
+  .nav-tab .tab-icon{margin-right:6px;}
+
+  .main{max-width:1100px;margin:0 auto;padding:36px 24px 80px;}
+  .section{display:none;animation:fadeIn .35s ease;}
+  .section.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+  .card{background:var(--white);border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow);margin-bottom:22px;}
+  .card-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .card-title .icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .p{font-size:15px;line-height:1.7;margin-bottom:14px;}
+
+  .styled-list{list-style:none;padding:0;}
+  .styled-list li{padding:10px 14px 10px 44px;position:relative;border-radius:8px;font-size:15px;line-height:1.6;margin-bottom:6px;background:var(--bg);}
+  .styled-list li::before{content:attr(data-icon);position:absolute;left:14px;top:11px;}
+
+  /* LI grid */
+  .li-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:680px){.li-grid{grid-template-columns:1fr;}}
+  .li-card{border-radius:14px;padding:24px 28px;}
+  .li-card.intentions{background:linear-gradient(135deg,#EBF4FF,#D6EEFF);border-left:5px solid var(--s1);}
+  .li-card.criteria{background:linear-gradient(135deg,#E3F6EC,#C8EFD8);border-left:5px solid var(--green);}
+  .li-card.criteria.above{background:linear-gradient(135deg,#f5f0ff,#e9def9);border-left:5px solid var(--purple);}
+  .li-card h3{font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:16px;}
+  .li-card.intentions h3{color:var(--s1);}
+  .li-card.criteria h3{color:var(--green);}
+  .li-card.criteria.above h3{color:var(--purple);}
+  .li-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:15px;line-height:1.55;}
+  .li-item:last-child{margin-bottom:0;}
+  .li-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;margin-top:1px;color:#fff;}
+  .intentions .li-dot{background:var(--s1);}
+  .criteria .li-dot{background:var(--green);}
+  .criteria.above .li-dot{background:var(--purple);}
+
+  /* teach steps / overview */
+  .teach-steps{display:flex;flex-direction:column;}
+  .teach-step{display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-bottom:1px solid #edf2f7;}
+  .teach-step:last-child{border-bottom:none;}
+  .step-num{width:40px;height:40px;background:var(--navy);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;flex-shrink:0;}
+  .step-body{flex:1;}
+  .step-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;color:var(--navy);margin-bottom:6px;}
+  .step-desc{font-size:15px;line-height:1.7;}
+  .step-time{display:inline-block;background:var(--bg);color:var(--muted);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:8px;}
+
+  .teacher-note{background:#FFFDE6;border-left:5px solid var(--gold);border-radius:10px;padding:14px 18px;margin-top:14px;font-size:14px;line-height:1.7;color:#4a3000;}
+  .teacher-note strong{display:block;font-family:'Nunito',sans-serif;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#7a4e00;margin-bottom:4px;}
+
+  .vocab{background:#eef6ff;border:1px solid #cfe3f7;border-radius:12px;padding:16px 20px;margin-top:14px;}
+  .vocab h4{font-family:'Nunito',sans-serif;font-weight:900;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--s1);margin-bottom:10px;}
+  .vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:14px;line-height:1.6;}
+  @media(max-width:600px){.vocab-grid{grid-template-columns:1fr;}}
+  .vocab-grid b{color:var(--navy);}
+
+  .inquiry-banner{background:linear-gradient(135deg,var(--navy),#1a4a8a);border-radius:var(--radius);padding:22px 28px;margin-bottom:22px;position:relative;overflow:hidden;}
+  .inquiry-banner .ib-label{font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:6px;}
+  .inquiry-banner p{font-family:'Nunito',sans-serif;font-weight:800;font-size:clamp(15px,2vw,19px);color:#fff;line-height:1.4;}
+  .inquiry-banner p span{color:var(--gold);}
+
+  .acara-tag{display:inline-flex;align-items:center;gap:6px;background:#f5f0ff;color:var(--purple);border:1px solid var(--purple);font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;margin:0 6px 6px 0;}
+
+  /* whiteboard */
+  .wb{background:var(--navy);border-radius:var(--radius);padding:24px 28px;margin-bottom:22px;}
+  .wb-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:18px;color:var(--gold);margin-bottom:6px;}
+  .wb-sub{color:rgba(255,255,255,0.7);font-size:14px;margin-bottom:16px;}
+  .wb-stage{background:rgba(255,255,255,0.96);border-radius:12px;padding:16px;margin-bottom:14px;}
+  .wb-q{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+  .wb-qbox{background:rgba(255,255,255,0.1);border-radius:10px;padding:12px 16px;color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;flex:1;text-align:center;min-width:120px;}
+  .wb-reveal-btn{background:var(--gold);color:var(--navy);font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;padding:10px 24px;border:none;border-radius:999px;cursor:pointer;transition:.2s;}
+  .wb-reveal-btn:hover{background:#f5cc5a;transform:translateY(-2px);}
+  .wb-answer{display:none;margin-top:14px;background:rgba(255,255,255,0.12);border-radius:10px;padding:14px 18px;color:#fff;font-size:15px;line-height:1.8;}
+  .wb-answer.show{display:block;animation:fadeIn .3s ease;}
+  .wb-answer .hl{color:var(--gold);font-weight:800;}
+
+  /* method tabs */
+  .method-tabs{display:flex;flex-wrap:wrap;margin-bottom:-2px;}
+  .method-tab{padding:12px 20px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;background:var(--bg);color:var(--muted);border:2px solid #dde6ee;border-bottom:none;border-radius:12px 12px 0 0;margin-right:4px;transition:.2s;}
+  .method-tab.active{background:var(--white);color:var(--navy);}
+  .method-tab.m1.active{border-top:3px solid var(--s1);color:var(--s1);}
+  .method-tab.m2.active{border-top:3px solid #C4621A;color:#C4621A;}
+  .method-tab.m3.active{border-top:3px solid var(--green);color:var(--green);}
+  .method-panel{display:none;background:var(--white);border:2px solid #dde6ee;border-radius:0 12px 12px 12px;padding:26px 30px;animation:fadeIn .3s ease;}
+  .method-panel.active{display:block;}
+  .method-big-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:24px;margin-bottom:4px;color:var(--navy);}
+  .method-tagline{font-size:14px;color:var(--muted);margin-bottom:18px;line-height:1.5;}
+  .method-step{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px;}
+  .method-step-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;flex-shrink:0;color:#fff;}
+  .method-step-body{flex:1;font-size:15px;line-height:1.6;padding-top:3px;}
+  .method-step-body strong{font-family:'Nunito',sans-serif;font-weight:900;display:block;margin-bottom:2px;}
+  .calc{font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;margin:4px 0;padding:6px 12px;border-radius:8px;display:inline-block;}
+  .method-worked{border-radius:12px;padding:18px 22px;margin-top:8px;}
+  .method-worked-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+  .when-best{margin-top:10px;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.6;}
+
+  /* BUILDER */
+  .builder{background:var(--white);border:2px solid #dde6ee;border-radius:14px;padding:22px 24px;}
+  .tp-stage{background:var(--bg);border-radius:12px;padding:18px;display:flex;justify-content:center;}
+  .tp-stage svg{max-width:100%;height:auto;}
+  svg .stick{stroke:var(--navy);stroke-width:6;stroke-linecap:round;}
+  svg .edge{stroke:#cdd9e6;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 11;cursor:pointer;transition:stroke .15s,opacity .15s;opacity:.6;}
+  svg .edge:hover{stroke:var(--teal2);opacity:1;}
+  svg .edge.on{stroke:var(--teal);stroke-width:6;stroke-dasharray:none;opacity:1;}
+  svg .edge.hinton{stroke:var(--gold);stroke-width:8;stroke-dasharray:none;opacity:1;animation:pulse 1s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+  svg .termlabel{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;fill:var(--muted);}
+  .tp-controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;}
+  .tp-tray{display:flex;gap:8px;align-items:center;background:#fff8e6;border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;}
+  .tp-tray-label{font-size:12px;font-weight:800;color:#7a4e00;text-transform:uppercase;letter-spacing:.5px;margin-right:4px;}
+  .tp-pick{width:50px;height:10px;background:var(--gold);border-radius:6px;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,0.18);}
+  .tp-pick.used{opacity:.22;cursor:default;}
+  .tp-count{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;color:var(--navy);background:var(--bg);border-radius:999px;padding:8px 16px;}
+  .tp-count b{color:var(--teal);}
+  .btn-ghost{background:#fff;border:2px solid #cdd9e6;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:.2s;}
+  .btn-ghost:hover{border-color:var(--navy);color:var(--navy);}
+  .tp-success{display:none;margin-top:14px;background:#E3F6EC;border-left:5px solid var(--green);border-radius:10px;padding:14px 18px;font-size:14px;line-height:1.7;color:#1a5030;}
+  .tp-success.show{display:block;animation:fadeIn .3s ease;}
+  .tp-success strong{color:#155030;}
+
+  /* data table */
+  .data-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;}
+  .data-table th,.data-table td{border:1px solid #d6e0ea;padding:9px 12px;text-align:center;}
+  .data-table th{background:var(--navy);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;}
+  .data-table td.qmark{color:var(--coral);font-weight:900;}
+  .data-table input{width:64px;padding:6px;border:2px solid #cdd9e6;border-radius:8px;text-align:center;font-family:'Nunito Sans',sans-serif;font-size:15px;}
+  .data-table input:focus{outline:none;border-color:var(--teal);}
+  .check-row{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .btn-check{background:var(--teal);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;padding:9px 20px;border:none;border-radius:999px;cursor:pointer;transition:.2s;}
+  .btn-check:hover{background:#0a5d61;}
+  .feedback{display:none;margin-top:12px;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.8;background:#f4f8fb;border-left:4px solid var(--s1);}
+  .feedback.show{display:block;animation:fadeIn .3s ease;}
+
+  /* reveal buttons */
+  .reveal-btn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 16px;border-radius:999px;border:2px solid;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;transition:.2s;background:none;}
+  .reveal-arrow{font-size:12px;transition:transform .2s;}
+  .hint-btn{border-color:var(--teal);color:var(--teal);background:#e8f7f7;}
+  .hint-btn:hover{background:#c8eeee;}
+  .answer-btn{border-color:var(--coral);color:#7a1a08;background:#fff0ee;}
+  .answer-btn:hover{background:#ffd8d0;}
+  .show-btn{border-color:var(--s1);color:var(--s1);background:#EBF4FF;}
+  .show-btn:hover{background:#d4e8ff;}
+  .reveal-content{display:none;margin-top:10px;padding:14px 18px;border-radius:10px;font-size:14px;line-height:1.7;}
+  .reveal-content.open{display:block;animation:fadeIn .3s ease;}
+  .reveal-content.hint-content{background:#e8f7f7;border-left:4px solid var(--teal);}
+  .reveal-content.answer-content{background:#fff0ee;border-left:4px solid var(--coral);}
+  .reveal-content.show-content{background:#EBF4FF;border-left:4px solid var(--s1);}
+
+  .problem{background:var(--bg);border-radius:14px;padding:22px 26px;margin-bottom:16px;border-left:5px solid var(--s1);}
+  .problem .pnum{font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--s1);margin-bottom:8px;}
+  .problem .ptext{font-size:16px;line-height:1.6;font-family:'Nunito',sans-serif;font-weight:700;}
+  .figrow{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:14px 0;}
+  .fig{background:#fff;border:1px solid #e0e8f0;border-radius:10px;padding:10px 12px;text-align:center;}
+  .fig svg{display:block;margin:0 auto;}
+  .fig .figlab{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);margin-top:4px;}
+
+  /* DIFF */
+  .diff-intro p{font-size:15px;line-height:1.7;margin-bottom:18px;}
+  .diff-level{border-radius:var(--radius);padding:22px 26px;margin-bottom:16px;border:2px solid transparent;}
+  .diff-level.core{background:var(--white);border-color:#dde6ee;box-shadow:var(--shadow);}
+  .diff-level.ext{background:#f0fdf6;border-color:var(--green);}
+  .diff-level.deep{background:#f5f0ff;border-color:var(--purple);}
+  .diff-level.sup{background:#fff8f5;border-color:var(--coral);}
+  .diff-level.consol{background:#e8f7f7;border-color:var(--teal);}
+  .diff-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .diff-badge{font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;padding:4px 12px;border-radius:999px;color:#fff;white-space:nowrap;}
+  .core .diff-badge{background:var(--navy);} .ext .diff-badge{background:var(--green);}
+  .deep .diff-badge{background:var(--purple);} .sup .diff-badge{background:var(--coral);} .consol .diff-badge{background:var(--teal);}
+  .diff-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;}
+  .core .diff-title{color:var(--navy);} .ext .diff-title{color:#1a6040;} .deep .diff-title{color:var(--purple);} .sup .diff-title{color:#7a2010;} .consol .diff-title{color:var(--teal);}
+  .diff-sub{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(0,0,0,0.07);}
+  .se-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid;margin-right:6px;}
+  .se-a{background:#f5f0ff;color:var(--purple);border-color:var(--purple);}
+  .se-b{background:#EBF4FF;color:var(--s1);border-color:var(--s1);}
+  .se-c{background:#E3F6EC;color:var(--green);border-color:var(--green);}
+  .se-d{background:#FFF8E6;color:#7a4e00;border-color:var(--gold);}
+  .se-e{background:#FFF0F0;color:#7a2010;border-color:var(--coral);}
+  .cx-tag{display:inline-flex;align-items:center;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid;margin-right:5px;letter-spacing:.3px;}
+  .cx-sf{background:#E8F5E9;color:#1B5E20;border-color:#4CAF50;}
+  .cx-cf{background:#E3F2FD;color:#0D47A1;border-color:#1976D2;}
+  .cx-cu{background:#FCE4EC;color:#880E4F;border-color:#C2185B;}
+  .diff-q{background:rgba(255,255,255,0.7);border-radius:10px;padding:14px 18px;margin-bottom:10px;border-left:4px solid rgba(0,0,0,0.1);}
+  .core .diff-q{background:var(--bg);border-left-color:#b0c8d8;}
+  .ext .diff-q{border-left-color:var(--green);} .deep .diff-q{border-left-color:var(--purple);}
+  .sup .diff-q{border-left-color:var(--coral);} .consol .diff-q{border-left-color:var(--teal);}
+  .diff-qnum{font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+  .core .diff-qnum{color:var(--navy);} .ext .diff-qnum{color:var(--green);} .deep .diff-qnum{color:var(--purple);} .sup .diff-qnum{color:var(--coral);} .consol .diff-qnum{color:var(--teal);}
+  .diff-q p{font-size:14px;line-height:1.65;}
+  .scaffold{margin-top:8px;padding:10px 14px;border-radius:8px;background:rgba(232,101,75,0.08);font-size:13px;line-height:1.8;color:#5a2010;border:1px solid rgba(232,101,75,0.2);}
+  .scaffold strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--coral);margin-bottom:4px;}
+  .frame{margin-top:8px;padding:10px 14px;border-radius:8px;background:#eef6ff;border:1px solid #cfe3f7;font-size:13px;line-height:1.8;color:#1a3a5a;}
+  .frame strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--s1);margin-bottom:4px;}
+  .diff-gate{background:var(--white);border-radius:12px;padding:16px 20px;border:2px dashed #b0c8d8;margin:16px 0 4px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .diff-gate-q{font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--navy);flex:1;min-width:160px;}
+  .gate-btn{padding:9px 20px;border-radius:999px;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;border:2px solid;transition:.2s;white-space:nowrap;}
+  .gate-btn.got{background:#e3f6ec;border-color:var(--green);color:#1a5030;}
+  .gate-btn.got:hover{background:#c8f0d8;transform:translateY(-1px);}
+  .gate-btn.help{background:#fdeee9;border-color:var(--coral);color:#7a1a08;}
+  .gate-btn.help:hover{background:#f8d8ce;transform:translateY(-1px);}
+  .diff-branch{display:none;}
+  .diff-branch.open{display:block;animation:fadeIn .3s ease;}
+
+  /* exit */
+  .exit-ticket{background:linear-gradient(135deg,#1B3A6B,#14527a);border-radius:var(--radius);padding:28px 32px;color:#fff;margin-bottom:22px;}
+  .exit-ticket h3{font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:var(--gold);margin-bottom:6px;}
+  .exit-ticket p{color:rgba(255,255,255,0.85);font-size:15px;line-height:1.6;margin-bottom:14px;}
+  .exit-q{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--gold);margin-bottom:8px;}
+  .exit-input{width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-family:'Nunito Sans',sans-serif;font-size:14px;line-height:1.5;resize:vertical;min-height:56px;margin-bottom:12px;}
+  .exit-input::placeholder{color:rgba(255,255,255,0.4);}
+  .exit-input:focus{outline:none;border-color:var(--gold);}
+  .exit-submit{background:var(--gold);color:var(--navy);font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;padding:10px 28px;border:none;border-radius:999px;cursor:pointer;transition:.2s;}
+  .exit-submit:hover{background:#f5cc5a;transform:translateY(-2px);}
+  .exit-confirm{display:none;background:rgba(46,158,96,0.2);border:1px solid rgba(46,158,96,0.4);border-radius:10px;padding:12px 16px;color:#a8f0c8;font-size:14px;font-weight:700;margin-top:10px;}
+  .exit-confirm.show{display:block;}
+
+  .keypt{background:var(--bg);border-radius:12px;padding:16px 20px;border-left:5px solid var(--navy);margin-top:20px;}
+  .keypt b{font-family:'Nunito',sans-serif;color:var(--navy);}
+
+  @media print{.nav-bar{display:none!important;}.section{display:block!important;}.hero-shapes{display:none;}.tmode-bar{display:none!important;}body .teacher-only{display:block!important;}}
+
+  /* ── TEACHER MODE — teacher content hidden by default (student view) ── */
+  .teacher-only { display: none; }
+  body.teacher-mode .teacher-only { display: block; }
+  body.teacher-mode .student-only { display: none; }
+  .tmode-bar { max-width: 1100px; margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+  .tmode-label { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px; color: #5a7080; }
+  .tmode-label .tmode-state { color: #2E9E60; }
+  .tmode-switch { position: relative; width: 46px; height: 26px; border-radius: 999px; background: #cbd6e2; border: none; cursor: pointer; transition: background .2s; flex-shrink: 0; padding: 0; }
+  body.teacher-mode .tmode-switch { background: #2E9E60; }
+  .tmode-knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+  body.teacher-mode .tmode-knob { left: 23px; }
+
+  /* ── L3 additions ── */
+  .handson{display:flex;gap:14px;align-items:flex-start;background:#fff4e0;border:2px solid var(--gold);border-radius:12px;padding:16px 20px;margin-bottom:20px;}
+  .handson .ho-icon{font-size:26px;line-height:1;}
+  .handson .ho-body{font-size:14px;line-height:1.7;color:#4a3000;}
+  .handson b{font-family:'Nunito',sans-serif;color:#7a4e00;}
+
+  .concrete-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  @media(max-width:760px){.concrete-grid{grid-template-columns:1fr;}}
+  .concrete-card{border:2px solid #dde6ee;border-radius:12px;padding:16px 18px;background:#fff;}
+  .concrete-card .cc-icon{font-size:26px;}
+  .concrete-card h4{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;color:var(--navy);margin:6px 0 6px;}
+  .concrete-card p{font-size:13.5px;line-height:1.6;}
+  .concrete-card .cc-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--teal);}
+
+  .nl-wrap{background:var(--bg);border-radius:12px;padding:18px 14px 8px;overflow-x:auto;}
+  .nl-wrap svg{display:block;margin:0 auto;min-width:560px;}
+  svg .nl-dot{fill:#cfe0f5;opacity:0;transition:opacity .15s;}
+  svg .nl-dot.on{opacity:1;fill:var(--teal);}
+  svg .nl-dot.fixed{fill:var(--navy);opacity:1;}
+  svg .nl-lab{font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;fill:var(--muted);}
+  .nl-readout{margin-top:10px;font-size:14px;line-height:1.8;}
+  .nl-readout b{color:var(--navy);}
+  .nl-readout .seq{color:var(--teal);font-weight:800;}
+
+  .cy-steps{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px;}
+  .cy-step{padding:8px 16px;border-radius:999px;border:2px solid #cdd9e6;background:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;color:var(--navy);transition:.2s;}
+  .cy-step:hover{border-color:var(--navy);}
+  .cy-step.sel{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .cy-start{width:74px;padding:7px;border-radius:8px;border:2px solid #cdd9e6;text-align:center;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:15px;}
+  .cy-start:focus{outline:none;border-color:var(--teal);}
+  .cy-out{display:none;margin-top:14px;background:var(--bg);border-radius:10px;padding:14px 18px;}
+  .cy-out.show{display:block;animation:fadeIn .3s ease;}
+  .cy-seq{font-family:'Nunito',sans-serif;font-weight:900;font-size:18px;color:var(--teal);margin-bottom:10px;}
+  .cy-out input{width:74px;padding:7px;border-radius:8px;border:2px solid #cdd9e6;text-align:center;font-weight:800;font-size:15px;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-shapes">
+    <svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#fff" stroke-width="4" fill="none">
+        <line x1="18" y1="92" x2="222" y2="92"/>
+        <circle cx="40" cy="92" r="6" fill="#fff"/><circle cx="90" cy="92" r="6" fill="#fff"/><circle cx="140" cy="92" r="6" fill="#fff"/><circle cx="190" cy="92" r="6" fill="#fff"/>
+        <path d="M40 92 Q65 58 90 92"/><path d="M90 92 Q115 58 140 92"/><path d="M140 92 Q165 58 190 92"/>
+      </g>
+      <text x="20" y="128" font-family="Nunito,Arial" font-size="19" fill="#fff" font-weight="900">+½   +½   +½</text>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <span class="hero-badge">Year 6 Mathematics · Number, Algebra &amp; Patterns · AC9M6A01</span>
+    <h1>Lesson 3:<br><span>Patterns with Fractions &amp; Decimals</span></h1>
+    <p class="hero-sub">Number, Algebra &amp; Patterns Unit · Term 3 · Lesson 3</p>
+    <div class="hero-meta">
+      <span class="hero-chip">⏱ ~60 min</span>
+      <span class="hero-chip">🧱 Build it: hands-on + digital</span>
+      <span class="hero-chip">➗ Grow by ½ and 0.25</span>
+      <span class="hero-chip">🎨 Create your own</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-bar"><div class="nav-inner">
+  <button class="nav-tab active" id="tab-overview"  onclick="showSection('overview')"><span class="tab-icon">🏠</span>Overview</button>
+  <button class="nav-tab" id="tab-intentions" onclick="showSection('intentions')"><span class="tab-icon">🎯</span>Intentions</button>
+  <button class="nav-tab" id="tab-warmup"  onclick="showSection('warmup')"><span class="tab-icon">🔥</span>Warm-Up</button>
+  <button class="nav-tab" id="tab-build"   onclick="showSection('build')"><span class="tab-icon">🧱</span>Build</button>
+  <button class="nav-tab" id="tab-create"  onclick="showSection('create')"><span class="tab-icon">🎨</span>Create</button>
+  <button class="nav-tab" id="tab-practice" onclick="showSection('practice')"><span class="tab-icon">🔀</span>Practice</button>
+  <button class="nav-tab" id="tab-exit"    onclick="showSection('exit')"><span class="tab-icon">🎟️</span>Exit</button>
+</div></nav>
+
+<!-- ═══ TEACHER MODE TOGGLE ═══ -->
+<div class="tmode-bar">
+  <span class="tmode-label">👩‍🏫 Teacher Mode: <span class="tmode-state" id="tmode-state">OFF</span></span>
+  <button class="tmode-switch" id="tmode-switch" onclick="toggleTeacherMode()" aria-label="Toggle teacher mode"><span class="tmode-knob"></span></button>
+</div>
+
+<main class="main">
+
+<!-- ===== OVERVIEW ===== -->
+<section class="section active" id="overview">
+  <div class="inquiry-banner">
+    <div class="ib-label">📌 Unit Inquiry Question</div>
+    <p>"How can we use <span>rules and algorithms</span> to describe growing patterns, find unknown values, and predict what comes next?"</p>
+  </div>
+
+  <div class="card student-only" style="border:2px dashed #cbd6e2;box-shadow:none;background:#f7fafc;">
+    <p style="font-size:15px;line-height:1.7;margin:0;">👋 <strong>Students:</strong> use the tabs/sections to move through the lesson. Your teacher has extra planning notes hidden in this view.</p>
+  </div>
+
+  <div class="card teacher-only">
+    <div class="card-title"><div class="icon" style="background:#EBF4FF;">📋</div>Lesson Flow — how this runs</div>
+    <p class="p" style="margin-bottom:8px;color:var(--muted);">Today extends growing patterns to fractions and decimals. Students build with <strong>real materials first</strong>, then connect to the digital number line, a table, and a rule.</p>
+    <div class="teach-steps">
+      <div class="teach-step"><div class="step-num">1</div><div class="step-body">
+        <div class="step-title">Warm-Up — interleaved retrieval</div>
+        <div class="step-desc">Two quick patterns of <em>different</em> kinds — one visual, one number — to retrieve and reconnect prior learning.</div>
+        <div class="teacher-note teacher-only"><strong>📌 Why interleave?</strong>Mixing a visual pattern with a number pattern (rather than blocking the same type) makes students choose the right strategy. It feels harder but builds stronger, more flexible recall — one of BCE's high-impact practices (spaced retrieval &amp; interleaved practice).</div>
+        <span class="step-time">⏱ 8 min</span>
+      </div></div>
+      <div class="teach-step"><div class="step-num">2</div><div class="step-body">
+        <div class="step-title">Build — concrete stations, then digital</div>
+        <div class="step-desc">Students rotate through hands-on stations (number line &amp; counters, fraction strips, coins) building patterns that grow by ½, then mirror it on the digital number line and a table.</div>
+        <div class="teacher-note teacher-only"><strong>📌 Concrete → Representational → Abstract</strong>Let students physically make the jumps before the screen. Then explicitly connect: the hop on the number line → the step in the table → the rule (× step + start). Ask: "Where is the 0.5 in each one?"</div>
+        <span class="step-time">⏱ 24 min</span>
+      </div></div>
+      <div class="teach-step"><div class="step-num">3</div><div class="step-body">
+        <div class="step-title">Create — your own pattern</div>
+        <div class="step-desc">Students choose a start and a fractional/decimal step, generate their pattern, predict a far term, and write the rule. Gallery walk to compare and critique.</div>
+        <div class="teacher-note teacher-only"><strong>📌 Gallery walk</strong>Have students record their pattern + rule on paper, then circulate to check each other's: "Does the rule really give term 10?" Movement supports focus (ADHD); give clear roles and a time limit.</div>
+        <span class="step-time">⏱ 14 min</span>
+      </div></div>
+      <div class="teach-step"><div class="step-num">4</div><div class="step-body">
+        <div class="step-title">Practice — choose your path</div>
+        <div class="step-desc">Core for all, then branch to extension (decreasing/doubling, far terms) or support (×0.5 with a number line).</div>
+        <span class="step-time">⏱ 10 min</span>
+      </div></div>
+      <div class="teach-step"><div class="step-num">5</div><div class="step-body">
+        <div class="step-title">Exit Ticket</div>
+        <div class="step-desc">Continue a fraction/decimal pattern and explain the rule.</div>
+        <span class="step-time">⏱ 4 min</span>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card teacher-only">
+    <div class="card-title"><div class="icon" style="background:#E3F6EC;">📦</div>Materials — a mix of concrete &amp; digital</div>
+    <ul class="styled-list">
+      <li data-icon="📏">Desk number lines (0–5) + counters or pegs — for hopping by ½</li>
+      <li data-icon="🟩">Fraction strips / tiles — for building lengths that grow by ¼</li>
+      <li data-icon="🪙">Plastic coins (10c, 20c, 50c) — for a pattern growing by 50c</li>
+      <li data-icon="📄">Grid paper &amp; mini-whiteboards</li>
+      <li data-icon="💻">This lesson file — number-line builder, table and create-your-own (projected or on devices)</li>
+    </ul>
+    <div class="vocab">
+      <h4>🗝️ Maths words for today</h4>
+      <div class="vocab-grid">
+        <div><b>rational number</b> — a number that can be written as a fraction or decimal</div>
+        <div><b>step</b> — how much the pattern grows each time</div>
+        <div><b>equivalent</b> — ½ and 0.5 are the same amount</div>
+        <div><b>generalise</b> — a rule that works for every term</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card teacher-only">
+    <div class="card-title"><div class="icon" style="background:#f5f0ff;">🔗</div>Curriculum link</div>
+    <span class="acara-tag">AC9M6A01</span>
+    <p class="p" style="margin-top:12px;margin-bottom:0;"><strong>AC9M6A01</strong> — recognise and use rules that generate visually growing patterns and number patterns involving rational numbers.</p>
+  </div>
+</section>
+
+<!-- ===== INTENTIONS ===== -->
+<section class="section" id="intentions">
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#EBF4FF;">🎯</div>Learning Intentions &amp; Success Criteria</div>
+    <div class="li-grid">
+      <div class="li-card intentions">
+        <h3>🎯 We are learning to…</h3>
+        <div class="li-item"><span class="li-dot">1</span><span>Continue patterns that grow by fractions and decimals.</span></div>
+        <div class="li-item"><span class="li-dot">2</span><span>Find and use a rule for a rational-number pattern.</span></div>
+        <div class="li-item"><span class="li-dot">3</span><span>Connect the number line, the table and the rule.</span></div>
+      </div>
+      <div class="li-card criteria">
+        <h3>✅ At standard — I can…</h3>
+        <div class="li-item"><span class="li-dot">✓</span><span>Continue and describe a pattern that increases by 0.5 or ¼.</span></div>
+        <div class="li-item"><span class="li-dot">✓</span><span>Show the pattern on a number line and in a table.</span></div>
+        <div class="li-item"><span class="li-dot">✓</span><span>Say the step and use it to find the next terms.</span></div>
+      </div>
+    </div>
+    <div class="li-grid" style="margin-top:20px;">
+      <div class="li-card criteria above">
+        <h3>🚀 Above standard — I can…</h3>
+        <div class="li-item"><span class="li-dot">★</span><span>Create my own rational pattern and write a rule that predicts any term.</span></div>
+        <div class="li-item"><span class="li-dot">★</span><span>Find a far term (like the 20th) without listing them all.</span></div>
+        <div class="li-item"><span class="li-dot">★</span><span>Work with decreasing or two-step patterns and justify the rule.</span></div>
+      </div>
+      <div class="li-card intentions" style="background:linear-gradient(135deg,#FFFDE6,#FFF3C4);border-left-color:var(--gold);">
+        <h3 style="color:#7a4e00;">💬 Sentence frames</h3>
+        <div class="li-item"><span class="li-dot" style="background:var(--gold);color:#4a3000;">”</span><span>"The pattern grows by ___ each time."</span></div>
+        <div class="li-item"><span class="li-dot" style="background:var(--gold);color:#4a3000;">”</span><span>"½ and 0.5 are equivalent, so…"</span></div>
+        <div class="li-item"><span class="li-dot" style="background:var(--gold);color:#4a3000;">”</span><span>"The rule is ___ × position + ___."</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLEXITY EXPLAINER -->
+  <div class="card" style="border:2px solid #1976D2;background:#f0f7ff;margin-top:0;">
+    <div class="card-title"><div class="icon" style="background:#E3F2FD;">📊</div>What do the question labels mean?</div>
+    <p class="p" style="margin-bottom:12px;">Practice questions and the assessment task are labelled with their <strong>complexity level</strong> — the same system your teacher uses to assess your work. Knowing the level helps you choose the right strategy and check whether your answer is complete enough.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+      <div style="background:#E8F5E9;border:2px solid #4CAF50;border-radius:12px;padding:14px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="cx-tag cx-sf">SF</span><strong style="font-size:14px;color:#1B5E20;">Simple Familiar</strong></div>
+        <p style="font-size:13px;line-height:1.6;color:#1a3a1a;">The procedure is clear from the question. You have seen this type before. <em>Example: continue a pattern.</em></p>
+      </div>
+      <div style="background:#E3F2FD;border:2px solid #1976D2;border-radius:12px;padding:14px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="cx-tag cx-cf">CF</span><strong style="font-size:14px;color:#0D47A1;">Complex Familiar</strong></div>
+        <p style="font-size:13px;line-height:1.6;color:#0a2a4a;">You need to connect two or more ideas. Still a familiar context, but more steps. <em>Example: write and test a rule.</em></p>
+      </div>
+      <div style="background:#FCE4EC;border:2px solid #C2185B;border-radius:12px;padding:14px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="cx-tag cx-cu">CU</span><strong style="font-size:14px;color:#880E4F;">Complex Unfamiliar</strong></div>
+        <p style="font-size:13px;line-height:1.6;color:#3a0a1a;">The context or structure is new to you. You need to interpret, decide, and justify. <em>Example: prove two rules are equivalent.</em></p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:12px;">💡 The assessment task has questions at all three levels. Practising at CF and CU today builds the skills you need for the harder questions.</p>
+  </div>
+  <!-- GOAL SETTING -->
+  <div class="card" style="border:2px solid #E8B84B;background:linear-gradient(135deg,#FFFDF5,#FFF8E6);">
+    <div class="card-title"><div class="icon" style="background:#FFF3C4;">🎯</div>Set your goal for today</div>
+    <p class="p">In Lessons 1 and 2 you worked with whole-number patterns. Today the step becomes a fraction or decimal. Read the success criteria, then write one thing you want to get better at today — you will return to it at the exit.</p>
+    <div style="background:#fff;border:2px solid #E8B84B;border-radius:12px;padding:16px 20px;margin-top:4px;">
+      <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#7a4e00;margin-bottom:10px;">Today I am working on…</div>
+      <textarea id="goal-today" style="width:100%;min-height:62px;border-radius:10px;border:2px solid #d4c070;padding:10px 12px;font-family:'Nunito Sans',sans-serif;font-size:14px;line-height:1.5;resize:vertical;background:#fffdf5;" placeholder="For example: I can continue a +0.5 pattern, but I want to get better at writing the rule so I can find the 20th term without listing them all."></textarea>
+      <div style="margin-top:10px;font-size:13px;color:#7a4e00;">💡 <strong>Not sure?</strong> Look at the above-standard criteria — pick one that challenges you.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WARM-UP (interleaved) ===== -->
+<section class="section" id="warmup">
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#FFF9E6;">🔥</div>Warm-Up — mix it up!</div>
+    <p class="p">Two quick patterns of <strong>different kinds</strong>. Do both on your whiteboard — notice how you switch your thinking between them.</p>
+
+    <div class="problem" style="border-left-color:var(--s1);">
+      <div class="pnum">Pattern A — a picture pattern</div>
+      <p class="ptext">A toothpick-squares pattern goes <strong>4, 7, 10, …</strong> What are the next two terms? How is it growing?</p>
+      <button class="reveal-btn answer-btn" onclick="toggleReveal('wuA')"><span>🔒 Answer</span><span class="reveal-arrow">▼</span></button>
+      <div class="reveal-content answer-content" id="wuA">Next: <strong>13, 16</strong>. It grows by <strong>3</strong> each time (rule: 3 × position + 1).</div>
+    </div>
+
+    <div class="problem" style="border-left-color:#C4621A;">
+      <div class="pnum">Pattern B — a number pattern</div>
+      <p class="ptext">A number pattern goes <strong>7, 12, 17, 22, …</strong> What are the next two terms? What is the step?</p>
+      <button class="reveal-btn answer-btn" onclick="toggleReveal('wuB')"><span>🔒 Answer</span><span class="reveal-arrow">▼</span></button>
+      <div class="reveal-content answer-content" id="wuB">Next: <strong>27, 32</strong>. The step is <strong>+5</strong> (rule: 5 × position + 2).</div>
+    </div>
+
+    <div class="keypt"><b>💡 Notice —</b> Pattern A you <em>saw</em>; Pattern B you <em>counted</em>. Good mathematicians switch between ways of seeing. Today we add a new kind of step: <strong>fractions and decimals</strong>.</div>
+  </div>
+</section>
+
+<!-- ===== BUILD ===== -->
+<section class="section" id="build">
+  <div class="handson">
+    <div class="ho-icon">✋</div>
+    <div class="ho-body"><b>Build it for real first.</b> Patterns can grow by <em>part</em> of a number, not just whole numbers. At your station, make a pattern that grows by a <strong>half</strong> each time — then bring it to the screen to check and extend.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#E3F6EC;">🧱</div>Hands-on stations — grow by a half</div>
+    <p class="p">Make the pattern <strong>1.5, 2, 2.5, 3, …</strong> in three different ways. Which one helps you "see" the half most clearly?</p>
+    <div class="concrete-grid">
+      <div class="concrete-card">
+        <div class="cc-icon">📏</div><div class="cc-tag">Station 1</div>
+        <h4>Number line hops</h4>
+        <p>Put a counter on 1.5. Hop it <strong>+0.5</strong> each time: 1.5 → 2 → 2.5 → 3… Say each number as you land.</p>
+      </div>
+      <div class="concrete-card">
+        <div class="cc-icon">🟩</div><div class="cc-tag">Station 2</div>
+        <h4>Fraction strips</h4>
+        <p>Lay strips to build lengths that grow by <strong>½</strong>: one-and-a-half, two, two-and-a-half… Line them up to compare.</p>
+      </div>
+      <div class="concrete-card">
+        <div class="cc-icon">🪙</div><div class="cc-tag">Station 3</div>
+        <h4>Coins — grow by 50c</h4>
+        <p>Start with $1.50. Add <strong>50c</strong> each time: $1.50, $2.00, $2.50… Same pattern, real money!</p>
+      </div>
+    </div>
+    <div class="teacher-note teacher-only"><strong>📌 Connect the stations</strong>All three make the <em>same</em> pattern (+0.5). Bring the class together: "What is the same about every station?" Then move to the digital number line to record it precisely.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#EBF4FF;">🖥️</div>Now on the number line — build it digitally</div>
+    <p class="p">The first two terms (<strong>1.5</strong> and <strong>2</strong>) are placed. Tap the line to add the next terms of the <strong>+0.5</strong> pattern. Tap a mark again to remove it.</p>
+    <div class="nl-wrap">
+      <svg id="nl-svg" viewBox="0 0 720 100" width="100%" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="nl-readout">
+      <div>Your pattern: <span class="seq" id="nl-seq">1.5, 2</span></div>
+      <div><b>Jumps:</b> <span id="nl-steps">+0.5</span></div>
+    </div>
+    <div class="check-row">
+      <button class="btn-check" onclick="NL.check()">✓ Check my pattern</button>
+      <button class="btn-ghost" onclick="NL.reset()" style="background:#fff;border:2px solid #cdd9e6;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;">↺ Reset</button>
+    </div>
+    <div class="feedback" id="nl-fb"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#E3F6EC;">📊</div>Put it in a table — then predict</div>
+    <p class="p">Fill in Term 5 and Term 10 for the <strong>1.5, 2, 2.5, 3, …</strong> pattern, then press Check.</p>
+    <table class="data-table">
+      <tr><th>Position (term)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>10</td></tr>
+      <tr><th>Value</th><td>1.5</td><td>2</td><td>2.5</td><td>3</td>
+        <td><input id="bt-5" inputmode="decimal" placeholder="?"></td>
+        <td><input id="bt-10" inputmode="decimal" placeholder="?"></td></tr>
+    </table>
+    <div class="check-row">
+      <button class="btn-check" onclick="checkBuildTable()">✓ Check my numbers</button>
+      <button class="reveal-btn show-btn" onclick="toggleReveal('bt-rule')"><span>🔑 Reveal the rule</span><span class="reveal-arrow">▼</span></button>
+    </div>
+    <div class="feedback" id="bt-fb"></div>
+    <div class="reveal-content show-content" id="bt-rule">
+      <strong>The rule:</strong> value = <strong>0.5 × position + 1</strong>.<br>
+      Check: Term 5 = 0.5 × 5 + 1 = <strong>3.5</strong> · Term 10 = 0.5 × 10 + 1 = <strong>6</strong>.<br>
+      The "0.5 ×" is the half-step; the "+ 1" shifts it so Term 1 lands on 1.5.
+    </div>
+    <div class="teacher-note teacher-only"><strong>📌 Make the links explicit</strong>Point at the number line, the table and the rule together: the <em>hop</em> (+0.5), the <em>column step</em> (+0.5), and the <em>"0.5 ×"</em> in the rule are all the same idea. This is the C–R–A bridge.</div>
+  </div>
+</section>
+
+<!-- ===== CREATE ===== -->
+<section class="section" id="create">
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#f5f0ff;">🎨</div>Create your own pattern</div>
+    <p class="p">Pick a <strong>starting number</strong> and a <strong>step</strong>. The tool builds your pattern — then you predict the 10th term and write the rule.</p>
+
+    <div style="background:var(--bg);border-radius:12px;padding:18px 20px;">
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--navy);margin-bottom:6px;">1. Start at <input class="cy-start" id="cy-start" inputmode="decimal" value="1"></div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--navy);margin:12px 0 2px;">2. Grow by…</div>
+      <div class="cy-steps">
+        <button class="cy-step" onclick="CY.setStep(this,0.25)">+¼ (0.25)</button>
+        <button class="cy-step sel" onclick="CY.setStep(this,0.5)">+½ (0.5)</button>
+        <button class="cy-step" onclick="CY.setStep(this,0.75)">+¾ (0.75)</button>
+        <button class="cy-step" onclick="CY.setStep(this,1)">+1</button>
+      </div>
+      <div style="margin-top:14px;"><button class="btn-check" onclick="CY.generate()">▶ Build my pattern</button></div>
+
+      <div class="cy-out" id="cy-out">
+        <div class="cy-seq" id="cy-seq"></div>
+        <div style="font-size:15px;font-weight:700;color:var(--navy);">Now predict: term 10 = <input id="cy-t10" inputmode="decimal" placeholder="?"></div>
+        <div class="check-row"><button class="btn-check" onclick="CY.check()">✓ Check term 10</button></div>
+        <div class="feedback" id="cy-fb"></div>
+      </div>
+    </div>
+
+    <div class="keypt" style="margin-top:18px;"><b>🖼️ Gallery walk —</b> write your pattern and its rule on paper. Swap with a partner and check: does their rule really give term 10? Suggest one improvement.</div>
+    <div class="teacher-note teacher-only"><strong>📌 Critique with kindness</strong>Model the gallery-walk sentence stems: "I like how you…", "Have you checked…?" Look for students who can write the rule as <em>step × position + (start − step)</em> — that's the above-standard move.</div>
+  </div>
+</section>
+
+<!-- ===== PRACTICE ===== -->
+<section class="section" id="practice">
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#E3F6EC;">🔀</div>Practice — choose your own path</div>
+    <div class="diff-intro"><p>Everyone does the Core set. Then choose more challenge or some support — <strong>all paths are good paths.</strong></p></div>
+
+    <div class="diff-level core">
+      <div class="diff-hdr"><span class="diff-badge">Core</span><span class="diff-title">Continue &amp; describe rational patterns</span></div>
+      <div class="diff-sub"><span class="se-tag se-c">C Standard</span>Continuing patterns with rational numbers in familiar situations.</div>
+      <div class="diff-q">
+        <div class="diff-qnum">Q1 <span class="cx-tag cx-sf" title="Simple Familiar">SF</span></div>
+        <p>Continue for three more terms: <strong>2.5, 3, 3.5, 4, …</strong> &nbsp;What is the step?</p>
+        <button class="reveal-btn answer-btn" onclick="toggleReveal('p1')"><span>🔒 Answer</span><span class="reveal-arrow">▼</span></button>
+        <div class="reveal-content answer-content" id="p1">4.5, 5, 5.5. Step = <strong>+0.5</strong>.</div>
+      </div>
+      <div class="diff-q">
+        <div class="diff-qnum">Q2 <span class="cx-tag cx-sf" title="Simple Familiar">SF</span></div>
+        <p>A pattern grows by <strong>¼</strong>: <strong>¼, ½, ¾, 1, …</strong> &nbsp;Write the next three terms (as fractions <em>or</em> decimals).</p>
+        <button class="reveal-btn answer-btn" onclick="toggleReveal('p2')"><span>🔒 Answer</span><span class="reveal-arrow">▼</span></button>
+        <div class="reveal-content answer-content" id="p2">1¼, 1½, 1¾ &nbsp;(or 1.25, 1.5, 1.75). Step = +¼ = +0.25.</div>
+      </div>
+    </div>
+
+    <!-- PEER CRITIQUE -->
+    <div style="background:#f0fdf6;border:2px solid var(--green);border-radius:14px;padding:18px 22px;margin-bottom:4px;">
+      <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;color:#1a5030;margin-bottom:10px;">🤝 Before you move on — partner check</div>
+      <p style="font-size:14px;line-height:1.7;color:#1a4030;margin-bottom:12px;">Show your Q1 and Q2 answers to a partner. Their job is to ask <strong>one question</strong> to push your thinking — not to mark it right or wrong.</p>
+      <div style="background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+        <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:8px;">Partner questions to choose from:</div>
+        <ul style="font-size:14px;line-height:2;margin-left:18px;color:#1a4030;">
+          <li>How did you know the step was +0.5 and not something else?</li>
+          <li>Could you write a rule to find the 20th term — without listing?</li>
+          <li>Is ¼ the same as 0.25? How do you know?</li>
+        </ul>
+      </div>
+      <textarea style="width:100%;min-height:52px;border-radius:10px;border:2px solid #a8dfc0;padding:10px 12px;font-family:'Nunito Sans',sans-serif;font-size:14px;line-height:1.5;resize:vertical;background:#f8fff8;" placeholder="My partner asked me… and I said / realised…"></textarea>
+    </div>
+
+    <div class="diff-gate">
+      <span class="diff-gate-q">✋ Now — how did the Core go?</span>
+      <button class="gate-btn got"  onclick="openBranch('branch-ext')">✅ Got it — more challenge</button>
+      <button class="gate-btn help" onclick="openBranch('branch-sup')">🤔 I'd like some support</button>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="diff-branch" id="branch-sup">
+      <div class="diff-level sup">
+        <div class="diff-hdr"><span class="diff-badge">Support</span><span class="diff-title">Grow by a half — with a number line</span></div>
+        <div class="diff-sub"><span class="se-tag se-d">D Standard</span>Continuing a simple +0.5 pattern with a number line and scaffolds.</div>
+        <div class="diff-q">
+          <div class="diff-qnum">S1 <span class="cx-tag cx-sf" title="Simple Familiar">SF</span></div>
+          <p>Use your number line. Start at <strong>2</strong> and hop <strong>+0.5</strong> four times. Write each number you land on.</p>
+          <div class="frame"><strong>💬 Sentence frame</strong>"I start at 2. Each hop adds 0.5, so I land on ___, ___, ___, ___."</div>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('s1')"><span>🔒 Check</span><span class="reveal-arrow">▼</span></button>
+          <div class="reveal-content answer-content" id="s1">2.5, 3, 3.5, <strong>4</strong>.</div>
+        </div>
+        <div class="diff-q">
+          <div class="diff-qnum">S2 <span class="cx-tag cx-sf" title="Simple Familiar">SF</span></div>
+          <p>Which is the same as <strong>½</strong>? &nbsp;0.2 &nbsp;·&nbsp; 0.5 &nbsp;·&nbsp; 0.25</p>
+          <div class="scaffold"><strong>💡 Hint</strong>Half of one whole. Split 1 into two equal parts — each part is 0.5.</div>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('s2')"><span>🔒 Check</span><span class="reveal-arrow">▼</span></button>
+          <div class="reveal-content answer-content" id="s2"><strong>0.5</strong>. ½ and 0.5 are equivalent.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTENSION -->
+    <div class="diff-branch" id="branch-ext">
+      <div class="diff-level ext">
+        <div class="diff-hdr"><span class="diff-badge">Extension</span><span class="diff-title">Decreasing, doubling &amp; far terms</span></div>
+        <div class="diff-sub"><span class="se-tag se-b">B Standard</span>Generalising and predicting with rational patterns in complex familiar situations.</div>
+        <div class="diff-q">
+          <div class="diff-qnum">E1 — going down <span class="cx-tag cx-cf" title="Complex Familiar: apply rule to a decreasing pattern">CF</span></div>
+          <p>A pattern <em>decreases</em> by 0.5: <strong>5, 4.5, 4, 3.5, …</strong> &nbsp;What is the 8th term?</p>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('e1')"><span>🔒 Answer</span><span class="reveal-arrow">▼</span></button>
+          <div class="reveal-content answer-content" id="e1">5, 4.5, 4, 3.5, 3, 2.5, 2, <strong>1.5</strong> → 8th term = 1.5.</div>
+        </div>
+        <div class="diff-q">
+          <div class="diff-qnum">E2 — doubling <span class="cx-tag cx-cf" title="Complex Familiar: identify a multiplicative rule">CF</span></div>
+          <p>This pattern <em>doubles</em>: <strong>0.5, 1, 2, 4, …</strong> &nbsp;Write the next three terms.</p>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('e2')"><span>🔒 Answer</span><span class="reveal-arrow">▼</span></button>
+          <div class="reveal-content answer-content" id="e2">8, 16, <strong>32</strong>. The step isn't "+ something" — it's "× 2" each time.</div>
+        </div>
+        <div class="diff-q">
+          <div class="diff-qnum">E3 — far term <span class="cx-tag cx-cf" title="Complex Familiar: apply position-term rule">CF</span></div>
+          <p>For <strong>1.5, 2, 2.5, …</strong> (rule 0.5 × position + 1), find the <strong>20th</strong> term without listing them all.</p>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('e3')"><span>🔒 Answer</span><span class="reveal-arrow">▼</span></button>
+          <div class="reveal-content answer-content" id="e3">0.5 × 20 + 1 = <strong>11</strong>.</div>
+        </div>
+        <div class="diff-gate"><span class="diff-gate-q">Ready for the deep challenge? 🚀</span><button class="gate-btn got" onclick="openBranch('branch-deep')">✅ Yes</button></div>
+      </div>
+    </div>
+
+    <!-- DEEP -->
+    <div class="diff-branch" id="branch-deep">
+      <div class="diff-level deep">
+        <div class="diff-hdr"><span class="diff-badge">Deep Challenge</span><span class="diff-title">Two-step patterns &amp; nth-term rules</span></div>
+        <div class="diff-sub"><span class="se-tag se-a">A Standard</span>Justifying rules for unfamiliar rational patterns.</div>
+        <div class="diff-q">
+          <div class="diff-qnum">★1 — two operations <span class="cx-tag cx-cu" title="Complex Unfamiliar: reason about a two-step non-linear rule">CU</span></div>
+          <p>Each step is <strong>× 2 then − 1</strong>. Start at 2: &nbsp;2 → 3 → 5 → … &nbsp;Write the next three terms and explain why it grows faster and faster.</p>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('d1')"><span>🔒 Reveal</span><span class="reveal-arrow">▼</span></button>
+          <div class="reveal-content answer-content" id="d1">5 → 9 → 17 → <strong>33</strong>. Each term roughly doubles, so the gaps grow each step — much faster than a constant +0.5.</div>
+        </div>
+        <div class="diff-q">
+          <div class="diff-qnum">★2 — write the rule <span class="cx-tag cx-cu" title="Complex Unfamiliar: generalise and justify an nth-term rule">CU</span></div>
+          <p>A pattern is <strong>0.25, 0.5, 0.75, 1, …</strong> Write a rule for the nth term, and justify it from the step.</p>
+          <button class="reveal-btn hint-btn" onclick="toggleReveal('d2h')"><span>💡 Hint</span><span class="reveal-arrow">▼</span></button>
+          <div class="reveal-content hint-content" id="d2h">Each term is the position × the step. What is the step?</div>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('d2')"><span>🔒 Answer</span><span class="reveal-arrow">▼</span></button>
+          <div class="reveal-content answer-content" id="d2">Rule: value = <strong>0.25 × position</strong>. Check: position 4 → 0.25 × 4 = 1 ✓. Here start − step = 0, so there's no "+" part.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXIT ===== -->
+<section class="section" id="exit">
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#FFF9E6;">🎟️</div>Exit Ticket</div>
+    <p class="p">Before you leave — show you can continue and explain a rational pattern.</p>
+    <div class="diff-q" style="background:var(--bg);border-left-color:var(--gold);">
+      <div style="margin-bottom:6px;"><span class="cx-tag cx-cf" title="Complex Familiar: connect the step, the table, and the rule">CF</span></div>
+      <p style="font-weight:700;">A pattern goes <strong>3, 3.25, 3.5, 3.75, …</strong><br>
+      (a) Write the next two terms. &nbsp; (b) What is the step? &nbsp; (c) Explain how you'd find the 10th term without listing every term.</p>
+      <button class="reveal-btn answer-btn" onclick="toggleReveal('ex1')"><span>🔒 Answer</span><span class="reveal-arrow">▼</span></button>
+      <div class="reveal-content answer-content" id="ex1">(a) 4, 4.25. (b) Step = <strong>+0.25</strong> (a quarter). (c) Rule: 0.25 × position + 2.75 → 10th term = 0.25 × 10 + 2.75 = <strong>5.25</strong>. (Or: keep adding 0.25.)</div>
+    </div>
+  </div>
+
+  <div class="exit-ticket">
+    <h3>🧠 Reflect</h3>
+    <p>Think about <em>how</em> you worked today, not just what you got right.</p>
+    <div class="exit-q">✏️ Which strategy helped you most with rational patterns today — and what made it work?</div>
+    <textarea class="exit-input" id="ref-1" placeholder="The strategy that helped me most was… (e.g. the number line / the table / the rule). It worked because…"></textarea>
+    <div class="exit-q">✏️ The exit question above is labelled CF (Complex Familiar). What made it harder than a simple question — and what did you have to think about to complete part (c)?</div>
+    <textarea class="exit-input" id="ref-2" placeholder="It was harder because… To answer part (c) I had to…"></textarea>
+    <div class="exit-q" style="color:#f5d78a;">🎯 Look back at your goal from the Intentions tab. Did you make progress today? How do you know?</div>
+    <textarea class="exit-input" id="ref-3" placeholder="My goal was… I think I (made progress / need more practice) because…"></textarea>
+    <button class="exit-submit" onclick="submitRef()">Save my reflection ✓</button>
+    <div class="exit-confirm" id="ref-confirm">✅ Great thinking! Next lesson we use rules the other way around — to find unknown values in equations.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#E3F6EC;">🔭</div>Looking ahead</div>
+    <p class="p" style="margin-bottom:0;">You can now describe patterns that grow by whole numbers <em>and</em> by fractions and decimals, and write a rule with a "× position" step. Next we'll use rules the other way around — to <strong>find unknown values</strong> in equations.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+  function toggleTeacherMode() {
+    const on = document.body.classList.toggle('teacher-mode');
+    document.getElementById('tmode-state').textContent = on ? 'ON' : 'OFF';
+  }
+
+  function showSection(id){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+    const sec=document.getElementById(id), tab=document.getElementById('tab-'+id);
+    if(sec) sec.classList.add('active');
+    if(tab) tab.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function toggleReveal(id){
+    const el=document.getElementById(id); if(!el) return;
+    el.classList.toggle('open');
+    document.querySelectorAll('[onclick*="'+id+'"]').forEach(b=>{
+      const arr=b.querySelector('.reveal-arrow');
+      if(arr) arr.style.transform=el.classList.contains('open')?'rotate(180deg)':'';
+    });
+  }
+
+  function round2(x){ return Math.round(x*100)/100; }
+  function fmt(v){ return String(round2(v)); }
+  function mark(ok,label){ return '<div>'+(ok?'✅ ':'❌ ')+label+(ok?'':' — keep checking')+'</div>'; }
+
+  /* ── Number-line builder ── */
+  const NL=(function(){
+    const NS='http://www.w3.org/2000/svg';
+    const vals=[0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5];
+    const fixed=new Set([1.5,2]);
+    const marked=new Set([1.5,2]);
+    const X=v=>40+v*128, Y=68;
+    const k=v=>Math.round(v*100);
+    function build(){
+      const svg=document.getElementById('nl-svg'); if(!svg) return;
+      function add(tag,attrs){ const el=document.createElementNS(NS,tag); for(const a in attrs) el.setAttribute(a,attrs[a]); svg.appendChild(el); return el; }
+      add('line',{x1:40,y1:Y,x2:680,y2:Y,stroke:'#1B3A6B','stroke-width':3});
+      vals.forEach(v=>{
+        const x=X(v);
+        add('line',{x1:x,y1:Y-6,x2:x,y2:Y+6,stroke:'#1B3A6B','stroke-width':2});
+        const t=add('text',{x:x,y:Y+24,'text-anchor':'middle',class:'nl-lab'}); t.textContent=fmt(v);
+        add('circle',{cx:x,cy:Y,r:9,class:'nl-dot'+(marked.has(v)?' on':'')+(fixed.has(v)?' fixed':''),id:'nl-dot-'+k(v)});
+        const hit=add('circle',{cx:x,cy:Y,r:18,fill:'transparent',style:'cursor:pointer'});
+        hit.addEventListener('click',()=>toggle(v));
+      });
+      readout();
+    }
+    function toggle(v){
+      if(fixed.has(v)) return;
+      if(marked.has(v)) marked.delete(v); else marked.add(v);
+      const d=document.getElementById('nl-dot-'+k(v)); if(d) d.classList.toggle('on',marked.has(v));
+      document.getElementById('nl-fb').classList.remove('show');
+      readout();
+    }
+    function readout(){
+      const s=[...marked].sort((a,b)=>a-b);
+      document.getElementById('nl-seq').textContent=s.map(fmt).join(', ')||'(none yet)';
+      const steps=s.slice(1).map((v,i)=>'+'+fmt(v-s[i]));
+      document.getElementById('nl-steps').textContent=steps.join(', ')||'—';
+    }
+    function check(){
+      const s=[...marked].sort((a,b)=>a-b);
+      let ok = s.length>=4 && s[0]===1.5;
+      for(let i=1;i<s.length && ok;i++){ if(round2(s[i]-s[i-1])!==0.5) ok=false; }
+      const fb=document.getElementById('nl-fb');
+      fb.innerHTML = ok
+        ? '✅ Perfect — every jump is +0.5. Your pattern: '+s.map(fmt).join(', ')+', …'
+        : '❌ Not yet — start at 1.5 and make every jump exactly +0.5. Check the "Jumps" line above.';
+      fb.classList.add('show');
+    }
+    function reset(){
+      marked.clear(); fixed.forEach(v=>marked.add(v));
+      vals.forEach(v=>{ const d=document.getElementById('nl-dot-'+k(v)); if(d) d.classList.toggle('on',marked.has(v)); });
+      document.getElementById('nl-fb').classList.remove('show');
+      readout();
+    }
+    return {build,check,reset};
+  })();
+
+  function checkBuildTable(){
+    const t5=parseFloat(document.getElementById('bt-5').value);
+    const t10=parseFloat(document.getElementById('bt-10').value);
+    let html='';
+    if(isNaN(t5)&&isNaN(t10)) html='<div>✍️ Fill in Term 5 and Term 10, then press Check.</div>';
+    else { html+=mark(t5===3.5,'Term 5 = 3.5'); html+=mark(t10===6,'Term 10 = 6'); }
+    const f=document.getElementById('bt-fb'); f.innerHTML=html; f.classList.add('show');
+  }
+
+  /* ── Create-your-own ── */
+  const CY={
+    step:0.5, start:1, t10:null,
+    setStep(btn,s){ this.step=s; document.querySelectorAll('.cy-step').forEach(b=>b.classList.remove('sel')); btn.classList.add('sel'); },
+    generate(){
+      const s=parseFloat(document.getElementById('cy-start').value);
+      if(isNaN(s)){ alert('Type a starting number first.'); return; }
+      this.start=s;
+      const terms=[]; for(let i=0;i<6;i++) terms.push(fmt(s+this.step*i));
+      document.getElementById('cy-seq').textContent=terms.join(', ')+', …';
+      this.t10=round2(s+this.step*9);
+      document.getElementById('cy-fb').classList.remove('show');
+      document.getElementById('cy-t10').value='';
+      document.getElementById('cy-out').classList.add('show');
+    },
+    check(){
+      const v=parseFloat(document.getElementById('cy-t10').value);
+      const fb=document.getElementById('cy-fb');
+      fb.innerHTML = (v===this.t10)
+        ? '✅ Yes! Term 10 = '+fmt(this.t10)+'. Your rule: start + step × (position − 1) = '+fmt(this.start)+' + '+fmt(this.step)+' × 9.'
+        : '❌ Not quite. Use start ('+fmt(this.start)+') + step ('+fmt(this.step)+') × 9.';
+      fb.classList.add('show');
+    }
+  };
+
+  function openBranch(id){
+    const sup=['branch-sup'], extChain=['branch-ext','branch-deep'];
+    if(extChain.includes(id)) sup.forEach(b=>{const el=document.getElementById(b); if(el) el.classList.remove('open');});
+    else if(sup.includes(id)) extChain.forEach(b=>{const el=document.getElementById(b); if(el) el.classList.remove('open');});
+    const t=document.getElementById(id);
+    if(t){ t.classList.add('open'); setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),50); }
+  }
+
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.reveal-content.open').forEach(el=>el.classList.remove('open')); });
+
+  function submitRef(){
+    const v1=document.getElementById('ref-1')?.value.trim()||'';
+    const v2=document.getElementById('ref-2')?.value.trim()||'';
+    const v3=document.getElementById('ref-3')?.value.trim()||'';
+    if(!v1&&!v2&&!v3){ alert('Please write something before saving.'); return; }
+    document.getElementById('ref-confirm').classList.add('show');
+    const b=document.querySelector('.exit-submit'); b.disabled=true; b.style.opacity='0.5';
+  }
+
+  NL.build();
+</script>
+
+</body>
+</html>
